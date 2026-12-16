@@ -48,8 +48,16 @@
       background-color: #0f0d10;
       color: #f3eee8;
       font-family: 'Heebo', 'Rubik', sans-serif;
+      height: auto;
+      min-height: 100%;
+      overflow-y: auto !important;
       overflow-x: hidden;
-      overscroll-behavior-y: none;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+    }
+
+    main {
+      padding-bottom: 115px !important;
     }
 
     /* Custom subtle scrollbars */
@@ -184,7 +192,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-obsidian text-[#f3eee8] select-none">
+<body class="bg-obsidian text-[#f3eee8]">
 
   <!-- TOP HEADER -->
   <header class="sticky top-0 z-30 bg-obsidian/95 backdrop-blur-md border-b border-white/10 px-4 py-3">
@@ -227,7 +235,7 @@
   </div>
 
   <!-- MAIN CONTENT AREA -->
-  <main class="flex-1 max-w-lg w-full mx-auto px-3 pt-3 pb-24">
+  <main class="max-w-lg w-full mx-auto px-3 pt-3">
 
     <!-- ==================== TAB 1: FRIDGE ==================== -->
     <section id="tab-fridge" class="space-y-3">
@@ -329,10 +337,19 @@
       <div id="unassignedListContainer" class="space-y-2.5"></div>
     </section>
 
-    <!-- ==================== TAB 3: SUMMARY & INVENTORY ==================== -->
+    <!-- ==================== TAB 3: HISTORY ==================== -->
+    <section id="tab-history" class="hidden space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-white">היסטוריית שתייה 🍷</h2>
+        <span id="historyCountBadge" class="text-xs text-white/50">0 בקבוקים</span>
+      </div>
+      <div id="historyListContainer" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ==================== TAB 4: STATS & BACKUP ==================== -->
     <section id="tab-inventory" class="hidden space-y-4">
       <div class="flex items-center justify-between">
-        <h2 class="text-base font-bold text-white">סיכום ומלאי מלא</h2>
+        <h2 class="text-base font-bold text-white">סטטיסטיקה, מלאי וגיבוי</h2>
         <button onclick="openAddBottleModal(null)" class="px-3 py-1.5 rounded-xl bg-card border border-gold/30 text-xs font-semibold text-goldLight active:scale-95">
           + הוסף יין
         </button>
@@ -363,24 +380,9 @@
         <div id="regionBreakdownContainer" class="space-y-2"></div>
       </div>
 
-      <!-- Searchable Inventory Table -->
-      <div class="space-y-2">
-        <h3 class="text-sm font-bold text-white">רשימת כל הבקבוקים</h3>
-        <input
-          id="inventorySearchInput"
-          type="text"
-          placeholder="חפש במלאי לפי יקב, יין, בציר או מדף..."
-          oninput="renderInventoryList()"
-          class="w-full bg-card border border-white/10 rounded-xl py-2.5 px-3.5 text-sm text-white placeholder-white/40 focus:outline-none focus:border-gold/60"
-        />
-        <div id="inventoryListContainer" class="space-y-2"></div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 4: HISTORY & BACKUP ==================== -->
-    <section id="tab-history" class="hidden space-y-4">
+      <!-- Backup & Restore -->
       <div class="bg-card border border-white/10 rounded-2xl p-4 space-y-3">
-        <h2 class="text-sm font-bold text-goldLight">גיבוי ושחזור נתונים</h2>
+        <h3 class="text-sm font-bold text-goldLight">גיבוי ושחזור נתונים</h3>
         <p class="text-xs text-white/60 leading-relaxed">
           כל הנתונים נשמרים אוטומטית בזיכרון המכשיר. מומלץ לייצא קובץ גיבוי מדי פעם כדי לשמור את המלאי שלך בצורה בטוחה.
         </p>
@@ -398,18 +400,32 @@
         </button>
       </div>
 
-      <div class="space-y-2.5">
-        <div class="flex items-center justify-between">
-          <h2 class="text-base font-bold text-white">היסטוריית שתייה 🍷</h2>
-          <span id="historyCountBadge" class="text-xs text-white/50">0 בקבוקים</span>
-        </div>
-        <div id="historyListContainer" class="space-y-2.5"></div>
+      <!-- Searchable Inventory Table -->
+      <div class="space-y-2">
+        <h3 class="text-sm font-bold text-white">רשימת כל הבקבוקים</h3>
+        <input
+          id="inventorySearchInput"
+          type="text"
+          placeholder="חפש במלאי לפי יקב, יין, בציר או מדף..."
+          oninput="renderInventoryList()"
+          class="w-full bg-card border border-white/10 rounded-xl py-2.5 px-3.5 text-sm text-white placeholder-white/40 focus:outline-none focus:border-gold/60"
+        />
+        <div id="inventoryListContainer" class="space-y-2"></div>
       </div>
     </section>
   </main>
 
+  <!-- FLOATING ADD WINE BUTTON -->
+  <button
+    onclick="openAddBottleModal(null)"
+    aria-label="הוסף יין חדש"
+    class="fixed bottom-20 left-4 z-40 w-14 h-14 rounded-full bg-gradient-to-br from-burgundyLight to-burgundy border-2 border-gold/70 text-white text-2xl font-bold shadow-[0_8px_24px_rgba(122,31,51,0.65)] flex items-center justify-center active:scale-90 transition"
+  >
+    +
+  </button>
+
   <!-- BOTTOM NAVIGATION (4 TABS) -->
-  <nav class="fixed bottom-0 inset-x-0 z-30 bg-cellar/95 backdrop-blur-lg border-t border-white/10 pb-safe">
+  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-cellar/95 backdrop-blur-lg border-t border-white/10 pb-safe">
     <div class="max-w-lg mx-auto grid grid-cols-4 pt-2 px-1">
       <button onclick="switchTab('fridge')" data-tab="fridge" class="nav-btn flex flex-col items-center gap-1 py-1 text-goldLight">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
@@ -429,25 +445,25 @@
         <span class="text-[11px] font-semibold">ממתינים</span>
       </button>
 
-      <button onclick="switchTab('inventory')" data-tab="inventory" class="nav-btn flex flex-col items-center gap-1 py-1 text-white/50">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-        </svg>
-        <span class="text-[11px] font-semibold">סיכום ומלאי</span>
-      </button>
-
       <button onclick="switchTab('history')" data-tab="history" class="nav-btn flex flex-col items-center gap-1 py-1 text-white/50">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
-        <span class="text-[11px] font-semibold">היסטוריה וגיבוי</span>
+        <span class="text-[11px] font-semibold">היסטוריה</span>
+      </button>
+
+      <button onclick="switchTab('inventory')" data-tab="inventory" class="nav-btn flex flex-col items-center gap-1 py-1 text-white/50">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+        <span class="text-[11px] font-semibold">סטטיסטיקה וגיבוי</span>
       </button>
     </div>
   </nav>
 
   <!-- ==================== MODAL / BOTTOM SHEET CONTAINER ==================== -->
   <div id="modalBackdrop" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center" onclick="handleBackdropClick(event)">
-    <div id="modalContent" class="sheet-animate w-full max-w-lg max-h-[88vh] overflow-y-auto bg-cellar border-t sm:border border-gold/25 rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl">
+    <div id="modalContent" class="sheet-animate w-full max-w-lg max-h-[88dvh] overflow-y-auto bg-cellar border-t sm:border border-gold/25 rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl" style="-webkit-overflow-scrolling: touch; touch-action: pan-y;">
       <!-- Dynamic modal content injected here -->
     </div>
   </div>
@@ -988,7 +1004,10 @@
     function openModal(html) {
       document.getElementById('modalContent').innerHTML = html;
       document.getElementById('modalBackdrop').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.add('hidden');
     }
 
     function closeModal() {
