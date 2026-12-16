@@ -3,1584 +3,1710 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#140b0e" />
+  <meta name="theme-color" content="#0f0d10" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <title>מנהל מקרר היין</title>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>מנהל מקרר היין שלי</title>
+
+  <!-- Google Fonts: Heebo & Rubik -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Heebo -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Heebo', 'sans-serif'],
+            sans: ['Heebo', 'Rubik', 'sans-serif'],
           },
           colors: {
-            cellar: {
-              950: '#0f080a',
-              900: '#180d11',
-              800: '#241419',
-              700: '#351d24',
-              600: '#4a2832',
-            },
-            gold: {
-              300: '#f3d58d',
-              400: '#e5be64',
-              500: '#d4a342',
-              600: '#b38229',
-            }
+            obsidian: '#0f0d10',
+            cellar: '#171318',
+            card: '#1f1921',
+            burgundy: '#7a1f33',
+            burgundyLight: '#9e2a43',
+            gold: '#c9a45c',
+            goldLight: '#e3c485',
+            wood: '#3a261c',
+            woodLight: '#523728',
           }
         }
       }
-    };
+    }
   </script>
 
   <style>
-    :root {
-      color-scheme: dark;
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
     }
 
     html, body {
-      margin: 0;
-      padding: 0;
-      background-color: #0f080a;
-      color: #f8f1ee;
-      font-family: 'Heebo', sans-serif;
-      overscroll-behavior-y: contain;
-      -webkit-tap-highlight-color: transparent;
-      height: 100%;
-      overflow: hidden;
-    }
-
-    /* Main scrollable container for smooth mobile scrolling */
-    #app-scroll {
-      height: calc(100dvh - 74px);
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      touch-action: pan-y;
-      padding-bottom: 110px;
-    }
-
-    /* Smooth modal scroll */
-    .modal-scroll {
-      max-height: 82dvh;
-      overflow-y: auto;
+      background-color: #0f0d10;
+      color: #f3eee8;
+      font-family: 'Heebo', 'Rubik', sans-serif;
+      height: auto;
+      min-height: 100%;
+      overflow-y: auto !important;
+      overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
       touch-action: pan-y;
     }
 
-    /* Subtle wine cellar background glow */
-    .cellar-bg {
-      background:
-        radial-gradient(circle at 15% 10%, rgba(128, 28, 52, 0.28), transparent 45%),
-        radial-gradient(circle at 85% 25%, rgba(212, 163, 66, 0.10), transparent 40%),
-        linear-gradient(180deg, #140a0d 0%, #0d0608 100%);
+    main {
+      padding-bottom: 115px !important;
     }
 
-    /* Wood/metal shelf styling */
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #141015;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3a2d36;
+      border-radius: 99px;
+    }
+
+    /* Realistic Wine Cooler Cabinet */
+    .fridge-cabinet {
+      background: linear-gradient(180deg, #161218 0%, #110e13 40%, #0d0a0e 100%);
+      border: 2px solid #2d252e;
+      box-shadow:
+        inset 0 24px 40px -20px rgba(201, 164, 92, 0.16),
+        inset 0 0 24px rgba(0, 0, 0, 0.85),
+        0 18px 40px rgba(0, 0, 0, 0.75);
+      position: relative;
+    }
+
+    .fridge-cabinet::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(125deg, rgba(255,255,255,0.035) 0%, rgba(255,255,255,0) 32%, rgba(255,255,255,0) 75%, rgba(201,164,92,0.02) 100%);
+      pointer-events: none;
+    }
+
+    /* Wooden / Metallic Shelf Rail */
     .shelf-rail {
-      background: linear-gradient(180deg, #3c261f 0%, #241612 60%, #160d0b 100%);
-      border-top: 1px solid rgba(229, 190, 100, 0.22);
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55);
+      height: 7px;
+      background: linear-gradient(90deg, #2b1b13 0%, #593b2a 25%, #6e4a35 50%, #593b2a 75%, #2b1b13 100%);
+      border-top: 1px solid rgba(227, 196, 133, 0.25);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.8);
+      border-radius: 3px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.65);
     }
 
-    .fridge-frame {
-      background: linear-gradient(180deg, rgba(28, 16, 20, 0.95) 0%, rgba(17, 9, 12, 0.98) 100%);
-      border: 1px solid rgba(229, 190, 100, 0.18);
-      box-shadow: inset 0 0 32px rgba(0, 0, 0, 0.65), 0 12px 30px rgba(0, 0, 0, 0.5);
+    /* Slatted rack texture behind upper shelves */
+    .shelf-rack-bg {
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.015) 0px,
+        rgba(255, 255, 255, 0.015) 2px,
+        transparent 2px,
+        transparent 14px
+      );
     }
 
-    /* Status glow colors */
-    .status-ready {
-      background: linear-gradient(145deg, #16a34a, #15803d);
-      border-color: #4ade80;
-      box-shadow: 0 0 12px rgba(34, 197, 94, 0.35);
-    }
-    .status-soon, .status-past {
-      background: linear-gradient(145deg, #d97706, #b45309);
-      border-color: #fbbf24;
-      box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
-    }
-    .status-hold {
-      background: linear-gradient(145deg, #dc2626, #991b1b);
-      border-color: #f87171;
-      box-shadow: 0 0 12px rgba(239, 68, 68, 0.35);
-    }
-
-    /* Empty slot */
-    .slot-empty {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1.5px dashed rgba(229, 190, 100, 0.25);
-    }
-    .slot-empty:active {
-      background: rgba(229, 190, 100, 0.12);
-      transform: scale(0.96);
-    }
-
-    /* Blocked compressor slot */
+    /* Blocked slot hatched pattern */
     .slot-blocked {
       background: repeating-linear-gradient(
         -45deg,
-        rgba(255, 255, 255, 0.03),
-        rgba(255, 255, 255, 0.03) 5px,
-        rgba(0, 0, 0, 0.28) 5px,
-        rgba(0, 0, 0, 0.28) 10px
+        #1b161d,
+        #1b161d 5px,
+        #261e28 5px,
+        #261e28 10px
       );
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      border: 1px solid #332936;
     }
 
-    /* Custom scrollbar */
-    ::-webkit-scrollbar {
-      width: 5px;
-      height: 5px;
+    /* Bottle capsule glow & depth */
+    .bottle-circle {
+      background: radial-gradient(circle at 35% 30%, #2f2530 0%, #161117 65%, #0c090d 100%);
+      box-shadow: inset 0 2px 5px rgba(255,255,255,0.08), 0 4px 10px rgba(0,0,0,0.65);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(229, 190, 100, 0.25);
-      border-radius: 999px;
+    .bottle-circle:active {
+      transform: scale(0.93);
     }
 
-    /* Date input dark mode fix */
-    input[type="date"]::-webkit-calendar-picker-indicator {
-      filter: invert(0.85) sepia(0.3) saturate(2) hue-rotate(5deg);
-      cursor: pointer;
+    /* Status rings */
+    .ring-ready {
+      border: 2.5px solid #22c55e;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.35), inset 0 0 8px rgba(34, 197, 94, 0.15);
+    }
+    .ring-soon {
+      border: 2.5px solid #f59e0b;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.35), inset 0 0 8px rgba(245, 158, 11, 0.15);
+    }
+    .ring-hold {
+      border: 2.5px solid #ef4444;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.35), inset 0 0 8px rgba(239, 68, 68, 0.15);
+    }
+
+    /* Search match highlight & dim */
+    .match-glow {
+      box-shadow: 0 0 0 3px #c9a45c, 0 0 18px rgba(201, 164, 92, 0.75) !important;
+      transform: scale(1.06);
+      z-index: 5;
+    }
+    .match-dim {
+      opacity: 0.24;
+      filter: grayscale(65%);
+    }
+
+    /* Pulse animation for empty slots during placement/move mode */
+    @keyframes slotPulse {
+      0%, 100% {
+        border-color: rgba(201, 164, 92, 0.9);
+        box-shadow: 0 0 0 0 rgba(201, 164, 92, 0.45);
+      }
+      50% {
+        border-color: rgba(227, 196, 133, 1);
+        box-shadow: 0 0 12px 2px rgba(201, 164, 92, 0.35);
+      }
+    }
+    .placement-target {
+      animation: slotPulse 1.4s infinite;
+      background: rgba(201, 164, 92, 0.12) !important;
+    }
+
+    /* Bottom sheet slide up */
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .sheet-animate {
+      animation: slideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Safe area bottom padding for Galaxy S25 Ultra */
+    .pb-safe {
+      padding-bottom: max(14px, env(safe-area-inset-bottom));
     }
   </style>
 </head>
-<body class="cellar-bg select-none">
+<body class="bg-obsidian text-[#f3eee8]">
 
-  <!-- Top Header -->
-  <header class="sticky top-0 z-30 bg-cellar-950/90 backdrop-blur-md border-b border-gold-400/15 px-4 py-3 flex items-center justify-between">
-    <div class="flex items-center gap-2.5">
-      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-900 to-cellar-800 border border-gold-400/30 flex items-center justify-center shadow-lg">
-        <span class="text-lg">🍷</span>
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-30 bg-obsidian/95 backdrop-blur-md border-b border-white/10 px-4 py-3">
+    <div class="max-w-lg mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-burgundy to-[#420d1a] border border-gold/40 flex items-center justify-center shadow-lg">
+          <svg class="w-5 h-5 text-goldLight" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 22h8M12 15v7M6.5 3h11l-1.1 7.2a4.4 4.4 0 01-4.4 3.8 4.4 4.4 0 01-4.4-3.8L6.5 3z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base font-bold tracking-tight text-white leading-tight">מקרר היין שלי</h1>
+          <p class="text-[11px] text-gold/80 font-medium">8 מדפים • 49 מקומות אחסון</p>
+        </div>
       </div>
-      <div>
-        <h1 class="text-base font-bold text-gold-300 leading-tight">מקרר היין שלי</h1>
-        <p id="header-subtitle" class="text-[11px] text-stone-400">שנה נוכחית: <span id="current-year-badge" class="text-gold-400 font-semibold"></span> • חישוב חלונות אוטומטי</p>
+
+      <!-- Quick summary badge -->
+      <div class="flex items-center gap-2">
+        <div id="headerOccupiedPill" class="px-2.5 py-1 rounded-full bg-card border border-white/10 text-xs font-semibold text-goldLight">
+          0 / 49
+        </div>
       </div>
     </div>
-    <button onclick="openStatsQuickInfo()" class="px-2.5 py-1.5 rounded-xl bg-cellar-800/90 border border-gold-400/20 text-xs text-gold-300 font-medium active:scale-95 transition">
-      <span id="header-count-badge">0 במקרר</span>
-    </button>
   </header>
 
-  <!-- Main Scrollable Area -->
-  <main id="app-scroll" class="px-3.5 pt-3">
-    <!-- TAB 1: FRIDGE -->
-    <section id="tab-fridge" class="space-y-4">
-      <!-- Legend & Quick Stats -->
-      <div class="grid grid-cols-4 gap-2 text-center">
-        <div class="rounded-2xl bg-cellar-800/80 border border-emerald-500/25 p-2">
-          <div class="flex items-center justify-center gap-1 text-[11px] text-emerald-300 font-medium">
-            <span class="w-2 h-2 rounded-full bg-emerald-400"></span> מוכן
-          </div>
-          <div id="stat-ready" class="text-base font-bold text-white mt-0.5">0</div>
+  <!-- PLACEMENT / MOVE MODE BANNER -->
+  <div id="placementBanner" class="hidden sticky top-[61px] z-30 bg-gradient-to-l from-burgundy to-[#541222] border-b border-gold/50 px-4 py-2.5 shadow-xl">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-goldLight animate-ping shrink-0"></span>
+        <div class="truncate">
+          <div class="text-xs font-bold text-goldLight" id="placementBannerTitle">בחר משבצת פנויה לשיבוץ</div>
+          <div class="text-[11px] text-white/90 truncate" id="placementBannerSubtitle"></div>
         </div>
-        <div class="rounded-2xl bg-cellar-800/80 border border-amber-500/25 p-2">
-          <div class="flex items-center justify-center gap-1 text-[11px] text-amber-300 font-medium">
-            <span class="w-2 h-2 rounded-full bg-amber-400"></span> בקרוב/שיא
-          </div>
-          <div id="stat-soon" class="text-base font-bold text-white mt-0.5">0</div>
+      </div>
+      <button onclick="cancelPlacementMode()" class="px-3 py-1.5 rounded-lg bg-black/40 border border-white/20 text-xs font-semibold text-white shrink-0 active:scale-95">
+        ביטול
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="max-w-lg w-full mx-auto px-3 pt-3">
+
+    <!-- ==================== TAB 1: FRIDGE ==================== -->
+    <section id="tab-fridge" class="space-y-3">
+      <!-- Summary Chips -->
+      <div class="grid grid-cols-3 gap-2">
+        <div class="bg-card/90 border border-white/10 rounded-2xl p-2.5 text-center">
+          <div class="text-[11px] text-white/60">תפוסה במקרר</div>
+          <div class="text-sm font-bold text-white mt-0.5"><span id="statFridgeCount">0</span> <span class="text-white/40 font-normal">/ 49</span></div>
         </div>
-        <div class="rounded-2xl bg-cellar-800/80 border border-rose-500/25 p-2">
-          <div class="flex items-center justify-center gap-1 text-[11px] text-rose-300 font-medium">
-            <span class="w-2 h-2 rounded-full bg-rose-500"></span> לשמור
-          </div>
-          <div id="stat-hold" class="text-base font-bold text-white mt-0.5">0</div>
+        <div class="bg-card/90 border border-white/10 rounded-2xl p-2.5 text-center">
+          <div class="text-[11px] text-white/60">מוכנים לשתייה</div>
+          <div class="text-sm font-bold text-emerald-400 mt-0.5" id="statReadyCount">0</div>
         </div>
-        <div class="rounded-2xl bg-cellar-800/80 border border-gold-400/20 p-2">
-          <div class="text-[11px] text-stone-300 font-medium">פנויים</div>
-          <div id="stat-empty" class="text-base font-bold text-gold-300 mt-0.5">0</div>
+        <div class="bg-card/90 border border-white/10 rounded-2xl p-2.5 text-center">
+          <div class="text-[11px] text-white/60">ממתינים לשיבוץ</div>
+          <div class="text-sm font-bold text-goldLight mt-0.5" id="statUnassignedCount">36</div>
         </div>
       </div>
 
-      <!-- Fridge Visual Container -->
-      <div class="fridge-frame rounded-3xl p-3 space-y-3">
-        <div class="flex items-center justify-between px-1">
-          <span class="text-xs font-semibold text-gold-300/90">פריסת 8 המדפים במקרר</span>
-          <span class="text-[11px] text-stone-400">לחץ על תא לשיבוץ או צפייה</span>
-        </div>
-        <div id="fridge-shelves-container" class="space-y-3">
-          <!-- Rendered by JS -->
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: PENDING WINES -->
-    <section id="tab-pending" class="hidden space-y-3">
-      <div class="bg-cellar-800/85 border border-gold-400/15 rounded-2xl p-3 space-y-2.5">
+      <!-- Search & Filter Bar -->
+      <div class="space-y-2">
         <div class="relative">
           <input
-            id="pending-search"
+            id="fridgeSearchInput"
             type="text"
-            placeholder="חיפוש לפי שם יין, יקב, בציר או אזור..."
-            oninput="renderPending()"
-            class="w-full bg-cellar-950/90 border border-gold-400/20 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-gold-400"
+            placeholder="חפש יקב, שם יין, בציר או מדינה..."
+            oninput="handleFridgeSearch(this.value)"
+            class="w-full bg-card border border-white/10 rounded-xl py-2.5 pr-9 pl-9 text-sm text-white placeholder-white/40 focus:outline-none focus:border-gold/60"
           />
+          <svg class="w-4 h-4 text-white/40 absolute right-3 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
+          </svg>
+          <button id="clearSearchBtn" onclick="clearFridgeSearch()" class="hidden absolute left-2.5 top-2.5 w-6 h-6 rounded-full bg-white/10 text-white/70 flex items-center justify-center text-xs">✕</button>
         </div>
-        <div class="flex gap-1.5 overflow-x-auto pb-0.5">
-          <button onclick="setPendingFilter('all')" id="filter-all" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-gold-500 text-cellar-950 whitespace-nowrap">הכל</button>
-          <button onclick="setPendingFilter('ready')" id="filter-ready" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-cellar-900 text-emerald-300 border border-emerald-500/30 whitespace-nowrap">🟢 מוכן לשתייה</button>
-          <button onclick="setPendingFilter('soon')" id="filter-soon" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-cellar-900 text-amber-300 border border-amber-500/30 whitespace-nowrap">🟠 בקרוב / מעבר לשיא</button>
-          <button onclick="setPendingFilter('hold')" id="filter-hold" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-cellar-900 text-rose-300 border border-rose-500/30 whitespace-nowrap">🔴 לשמור</button>
+
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+          <button onclick="setFridgeFilter('all')" data-filter="all" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition">הכל</button>
+          <button onclick="setFridgeFilter('ready')" data-filter="ready" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>מוכן לשתייה
+          </button>
+          <button onclick="setFridgeFilter('soon')" data-filter="soon" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>מתקרב
+          </button>
+          <button onclick="setFridgeFilter('hold')" data-filter="hold" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-red-500"></span>ליישון
+          </button>
+          <button onclick="setFridgeFilter('magnum')" data-filter="magnum" class="filter-pill px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition">🍾 מגנום</button>
         </div>
       </div>
 
-      <div id="pending-list" class="space-y-2.5">
-        <!-- Rendered by JS -->
+      <!-- WINE COOLER CABINET -->
+      <div class="fridge-cabinet rounded-3xl p-3 space-y-3">
+        <!-- Digital Temp Strip (decorative cellar touch) -->
+        <div class="flex items-center justify-between px-2 py-1 rounded-xl bg-black/50 border border-white/5 text-[11px]">
+          <div class="flex items-center gap-1.5 text-white/60">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_6px_#22c55e]"></span>
+            <span>בקרת אקלים מרתף</span>
+          </div>
+          <div class="font-mono text-goldLight tracking-wider">14°C • 65% RH</div>
+        </div>
+
+        <!-- Dynamic 8 Shelves Container -->
+        <div id="fridgeShelvesContainer" class="space-y-3"></div>
+      </div>
+
+      <!-- Legend -->
+      <div class="flex items-center justify-center gap-4 text-[11px] text-white/60 pt-1">
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>מוכן לשתייה</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>מתקרב לשיא</span>
+        <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>לשמור ליישון</span>
       </div>
     </section>
 
-    <!-- TAB 3: HISTORY -->
-    <section id="tab-history" class="hidden space-y-3">
-      <div class="flex items-center justify-between bg-cellar-800/80 border border-gold-400/15 rounded-2xl px-4 py-3">
+    <!-- ==================== TAB 2: UNASSIGNED ==================== -->
+    <section id="tab-unassigned" class="hidden space-y-3">
+      <div class="flex items-center justify-between gap-2">
         <div>
-          <h2 class="text-sm font-bold text-gold-300">יומן טעימות והיסטוריה</h2>
-          <p class="text-[11px] text-stone-400">בקבוקים שנפתחו, תאריכים, חברה ורשמי טעימה</p>
+          <h2 class="text-base font-bold text-white">ממתינים לשיבוץ</h2>
+          <p class="text-xs text-white/55">לחץ "שבץ במקרר" כדי למקם בקבוק ישירות על המפה</p>
         </div>
-        <span id="history-count-pill" class="px-2.5 py-1 rounded-xl bg-cellar-950 text-gold-300 text-xs font-bold border border-gold-400/20">0</span>
+        <button onclick="openAddBottleModal(null)" class="px-3.5 py-2 rounded-xl bg-gradient-to-l from-burgundy to-burgundyLight border border-gold/40 text-xs font-bold text-white shadow-lg active:scale-95 shrink-0">
+          + הוסף יין חדש
+        </button>
       </div>
 
-      <div id="history-list" class="space-y-3">
-        <!-- Rendered by JS -->
+      <div class="relative">
+        <input
+          id="unassignedSearchInput"
+          type="text"
+          placeholder="סנן רשימת ממתינים..."
+          oninput="renderUnassignedTab()"
+          class="w-full bg-card border border-white/10 rounded-xl py-2.5 pr-9 pl-4 text-sm text-white placeholder-white/40 focus:outline-none focus:border-gold/60"
+        />
+        <svg class="w-4 h-4 text-white/40 absolute right-3 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
+        </svg>
       </div>
+
+      <div id="unassignedListContainer" class="space-y-2.5"></div>
     </section>
 
-    <!-- TAB 4: BACKUP & SETTINGS -->
-    <section id="tab-backup" class="hidden space-y-3">
-      <div class="bg-cellar-800/85 border border-gold-400/20 rounded-2xl p-4 space-y-3">
-        <h2 class="text-base font-bold text-gold-300">גיבוי ושחזור נתונים (JSON)</h2>
-        <p class="text-xs text-stone-300 leading-relaxed">
-          כל שינוי נשמר אוטומטית בזיכרון המקומי של הטלפון. מומלץ לייצא קובץ גיבוי JSON מדי פעם כרשת ביטחון או למעבר למכשיר אחר.
+    <!-- ==================== TAB 3: HISTORY ==================== -->
+    <section id="tab-history" class="hidden space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-white">היסטוריית שתייה 🍷</h2>
+        <span id="historyCountBadge" class="text-xs text-white/50">0 בקבוקים</span>
+      </div>
+      <div id="historyListContainer" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ==================== TAB 4: STATS & BACKUP ==================== -->
+    <section id="tab-inventory" class="hidden space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-white">סטטיסטיקה, מלאי וגיבוי</h2>
+        <button onclick="openAddBottleModal(null)" class="px-3 py-1.5 rounded-xl bg-card border border-gold/30 text-xs font-semibold text-goldLight active:scale-95">
+          + הוסף יין
+        </button>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="bg-gradient-to-br from-card to-[#261820] border border-gold/25 rounded-2xl p-3.5">
+          <div class="text-xs text-white/60">שווי אוסף מוערך</div>
+          <div class="text-xl font-extrabold text-goldLight mt-1" id="invTotalValue">₪0</div>
+          <div class="text-[11px] text-white/45 mt-0.5" id="invTotalBottlesSub">0 בקבוקים פעילים</div>
+        </div>
+        <div class="bg-card border border-white/10 rounded-2xl p-3.5">
+          <div class="text-xs text-white/60">שיבוץ במקרר</div>
+          <div class="text-xl font-extrabold text-white mt-1" id="invPlacedRatio">0 / 49</div>
+          <div class="text-[11px] text-emerald-400 mt-0.5" id="invReadySub">0 מוכנים לשתייה</div>
+        </div>
+      </div>
+
+      <!-- Visual Breakdown Bars -->
+      <div class="bg-card border border-white/10 rounded-2xl p-3.5 space-y-3">
+        <h3 class="text-xs font-bold text-goldLight uppercase tracking-wider">התפלגות לפי מצב שתייה</h3>
+        <div id="statusBreakdownContainer" class="space-y-2"></div>
+      </div>
+
+      <div class="bg-card border border-white/10 rounded-2xl p-3.5 space-y-3">
+        <h3 class="text-xs font-bold text-goldLight uppercase tracking-wider">התפלגות לפי מדינה / אזור</h3>
+        <div id="regionBreakdownContainer" class="space-y-2"></div>
+      </div>
+
+      <!-- Backup & Restore -->
+      <div class="bg-card border border-white/10 rounded-2xl p-4 space-y-3">
+        <h3 class="text-sm font-bold text-goldLight">גיבוי ושחזור נתונים</h3>
+        <p class="text-xs text-white/60 leading-relaxed">
+          כל הנתונים נשמרים אוטומטית בזיכרון המכשיר. מומלץ לייצא קובץ גיבוי מדי פעם כדי לשמור את המלאי שלך בצורה בטוחה.
         </p>
         <div class="grid grid-cols-2 gap-2.5 pt-1">
-          <button onclick="exportJSON()" class="py-3 px-3 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 text-cellar-950 font-bold text-sm shadow-lg active:scale-95 transition">
-            ⬇️ ייצוא גיבוי JSON
+          <button onclick="exportBackupJSON()" class="py-2.5 px-3 rounded-xl bg-burgundy/80 hover:bg-burgundy border border-gold/30 text-xs font-bold text-white flex items-center justify-center gap-1.5 active:scale-95">
+            <span>⬇️</span> ייצא גיבוי (JSON)
           </button>
-          <label class="py-3 px-3 rounded-xl bg-cellar-900 border border-gold-400/30 text-gold-300 font-bold text-sm text-center cursor-pointer active:scale-95 transition">
-            ⬆️ ייבוא גיבוי JSON
-            <input type="file" accept=".json,application/json" onchange="importJSON(event)" class="hidden" />
+          <label class="py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-white flex items-center justify-center gap-1.5 cursor-pointer active:scale-95">
+            <span>⬆️</span> ייבא גיבוי
+            <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
           </label>
         </div>
-      </div>
-
-      <div class="bg-cellar-800/85 border border-gold-400/15 rounded-2xl p-4 space-y-2.5">
-        <h3 class="text-sm font-bold text-gold-300">חישוב צבעים אוטומטי לפי שנה</h3>
-        <p class="text-xs text-stone-300 leading-relaxed">
-          האפליקציה מחשבת אוטומטית את מצב הבקבוק לפי השנה הנוכחית (<strong id="backup-year-text" class="text-gold-300"></strong>) וחלון השתייה שהוזן:
-        </p>
-        <ul class="text-xs text-stone-300 space-y-1.5 pt-1">
-          <li class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span> <strong>ירוק (מוכן לשתייה):</strong> השנה הנוכחית בתוך חלון השתייה.</li>
-          <li class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span> <strong>כתום (בקרוב / מעבר לשיא):</strong> שנה אחת לפני פתיחת החלון, או לאחר תום חלון השתייה.</li>
-          <li class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-rose-600 shrink-0"></span> <strong>אדום (לשמור):</strong> יותר משנה לפני תחילת חלון השתייה.</li>
-        </ul>
-        <p class="text-[11px] text-stone-400 pt-1">
-          בכל יין ניתן לבחור בין <strong>חישוב אוטומטי</strong> לבין <strong>קביעה ידנית</strong> (למשל עקיפה ידנית ליינות שתרצה לשמור מעבר להמלצת המבקרים).
-        </p>
-      </div>
-
-      <div class="bg-rose-950/35 border border-rose-500/25 rounded-2xl p-4 space-y-2.5">
-        <h3 class="text-sm font-bold text-rose-300">איפוס נתונים</h3>
-        <p class="text-xs text-stone-400">מחזיר את האפליקציה למצב ההתחלתי (36 בקבוקים בממתינים, מקרר ריק). מומלץ לגבות JSON לפני כן.</p>
-        <button onclick="openResetConfirm()" class="w-full py-2.5 rounded-xl bg-rose-900/50 border border-rose-500/40 text-rose-200 text-xs font-bold active:scale-95 transition">
-          איפוס למצב התחלתי
+        <button onclick="openResetConfirmModal()" class="w-full py-2 rounded-xl bg-red-950/40 border border-red-500/30 text-xs font-semibold text-red-300 active:scale-95">
+          איפוס מלא לרשימת 36 הבקבוקים ההתחלתית
         </button>
+      </div>
+
+      <!-- Searchable Inventory Table -->
+      <div class="space-y-2">
+        <h3 class="text-sm font-bold text-white">רשימת כל הבקבוקים</h3>
+        <input
+          id="inventorySearchInput"
+          type="text"
+          placeholder="חפש במלאי לפי יקב, יין, בציר או מדף..."
+          oninput="renderInventoryList()"
+          class="w-full bg-card border border-white/10 rounded-xl py-2.5 px-3.5 text-sm text-white placeholder-white/40 focus:outline-none focus:border-gold/60"
+        />
+        <div id="inventoryListContainer" class="space-y-2"></div>
       </div>
     </section>
   </main>
 
-  <!-- Floating "+" Button (Quick Add Wine) -->
+  <!-- FLOATING ADD WINE BUTTON -->
   <button
-    onclick="openWineFormModal()"
+    onclick="openAddBottleModal(null)"
     aria-label="הוסף יין חדש"
-    class="fixed bottom-[86px] left-4 z-30 w-14 h-14 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 text-cellar-950 shadow-2xl shadow-black/70 border-2 border-gold-300/60 flex items-center justify-center text-3xl font-bold active:scale-90 transition"
+    class="fixed bottom-20 left-4 z-40 w-14 h-14 rounded-full bg-gradient-to-br from-burgundyLight to-burgundy border-2 border-gold/70 text-white text-2xl font-bold shadow-[0_8px_24px_rgba(122,31,51,0.65)] flex items-center justify-center active:scale-90 transition"
   >
     +
   </button>
 
-  <!-- Bottom Navigation Bar -->
-  <nav class="fixed bottom-0 inset-x-0 z-30 bg-cellar-950/95 backdrop-blur-lg border-t border-gold-400/15 px-2 pt-2 pb-[max(0.6rem,env(safe-area-inset-bottom))]">
-    <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
-      <button onclick="switchTab('fridge')" id="nav-fridge" class="nav-btn flex flex-col items-center py-1.5 rounded-xl text-gold-300 bg-cellar-800/80">
-        <span class="text-lg leading-none">🗄️</span>
-        <span class="text-[11px] font-semibold mt-1">מקרר</span>
+  <!-- BOTTOM NAVIGATION (4 TABS) -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-cellar/95 backdrop-blur-lg border-t border-white/10 pb-safe">
+    <div class="max-w-lg mx-auto grid grid-cols-4 pt-2 px-1">
+      <button onclick="switchTab('fridge')" data-tab="fridge" class="nav-btn flex flex-col items-center gap-1 py-1 text-goldLight">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <rect x="4" y="2" width="16" height="20" rx="2" />
+          <path d="M4 9h16M4 15h16M8 5.5h.01M8 12h.01" stroke-linecap="round" />
+        </svg>
+        <span class="text-[11px] font-semibold">מקרר</span>
       </button>
-      <button onclick="switchTab('pending')" id="nav-pending" class="nav-btn flex flex-col items-center py-1.5 rounded-xl text-stone-400 relative">
-        <span class="text-lg leading-none">🍾</span>
-        <span class="text-[11px] font-medium mt-1">ממתינים</span>
-        <span id="nav-pending-badge" class="absolute top-1 left-3 bg-gold-500 text-cellar-950 text-[10px] font-bold px-1.5 rounded-full">0</span>
+
+      <button onclick="switchTab('unassigned')" data-tab="unassigned" class="nav-btn relative flex flex-col items-center gap-1 py-1 text-white/50">
+        <div class="relative">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+          </svg>
+          <span id="navUnassignedBadge" class="absolute -top-1.5 -left-3 min-w-[18px] h-[18px] px-1 rounded-full bg-burgundy border border-gold/50 text-[10px] font-bold text-white flex items-center justify-center">36</span>
+        </div>
+        <span class="text-[11px] font-semibold">ממתינים</span>
       </button>
-      <button onclick="switchTab('history')" id="nav-history" class="nav-btn flex flex-col items-center py-1.5 rounded-xl text-stone-400">
-        <span class="text-lg leading-none">🍷</span>
-        <span class="text-[11px] font-medium mt-1">היסטוריה</span>
+
+      <button onclick="switchTab('history')" data-tab="history" class="nav-btn flex flex-col items-center gap-1 py-1 text-white/50">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span class="text-[11px] font-semibold">היסטוריה</span>
       </button>
-      <button onclick="switchTab('backup')" id="nav-backup" class="nav-btn flex flex-col items-center py-1.5 rounded-xl text-stone-400">
-        <span class="text-lg leading-none">💾</span>
-        <span class="text-[11px] font-medium mt-1">גיבוי</span>
+
+      <button onclick="switchTab('inventory')" data-tab="inventory" class="nav-btn flex flex-col items-center gap-1 py-1 text-white/50">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+        <span class="text-[11px] font-semibold">סטטיסטיקה וגיבוי</span>
       </button>
     </div>
   </nav>
 
-  <!-- Generic Modal Backdrop -->
-  <div id="modal-backdrop" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4">
-    <div id="modal-content" class="w-full sm:max-w-md bg-cellar-900 border-t sm:border border-gold-400/25 rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden">
-      <!-- Dynamic modal content -->
+  <!-- ==================== MODAL / BOTTOM SHEET CONTAINER ==================== -->
+  <div id="modalBackdrop" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center" onclick="handleBackdropClick(event)">
+    <div id="modalContent" class="sheet-animate w-full max-w-lg max-h-[88dvh] overflow-y-auto bg-cellar border-t sm:border border-gold/25 rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl" style="-webkit-overflow-scrolling: touch; touch-action: pan-y;">
+      <!-- Dynamic modal content injected here -->
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-2xl bg-cellar-800 border border-gold-400/40 text-gold-200 text-xs font-semibold shadow-2xl opacity-0 pointer-events-none transition-all duration-300">
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="pointer-events-none fixed top-16 inset-x-0 z-50 flex justify-center px-4 opacity-0 transition-opacity duration-200">
+    <div id="toastInner" class="bg-card/95 border border-gold/50 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-2xl"></div>
   </div>
 
   <script>
     // =========================================================================
-    // CONSTANTS & SHELF CONFIGURATION
+    // 1. FRIDGE SCHEMA (8 SHELVES, EXACTLY 49 USABLE SLOTS)
     // =========================================================================
-    const STORAGE_KEY = 'wine_fridge_manager_v1';
-    const LEGACY_KEYS = ['wineFridgeData', 'wine_fridge_data', 'wineFridgeState', 'wine_cellar_data'];
-    const CURRENT_YEAR = new Date().getFullYear();
-
-    // Exact 8-shelf layout as requested
-    const SHELF_CONFIG = [
-      { id: 1, name: 'מדף 1 (עליון)', type: 'top-side', slots: 6, note: '5 רגילים + 1 צדדי משמאל (90°)' },
-      { id: 2, name: 'מדף 2', type: 'standard', slots: 7 },
-      { id: 3, name: 'מדף 3', type: 'standard', slots: 7 },
-      { id: 4, name: 'מדף 4', type: 'standard', slots: 7 },
-      { id: 5, name: 'מדף 5', type: 'standard', slots: 7 },
-      { id: 6, name: 'מדף 6', type: 'standard', slots: 7 },
-      { id: 7, name: 'מדף 7', type: 'blocked-right', slots: 5, blockedRight: 2, note: '5 מקומות + 2 חסומים מימין' },
-      { id: 8, name: 'מדף 8 (תחתון ללא רשת)', type: 'bottom-floor', slots: 3, note: '2 מגנומים + 1 רגיל בשכיבה במקביל לדלת' }
+    const FRIDGE_SHELVES = [
+      {
+        shelf: 1,
+        title: 'מדף 1 • עליון',
+        subtitle: '5 בשכיבה רגילה + 1 לרוחב 90° משמאל',
+        type: 'top-special',
+        slots: [
+          { id: 's1-1', label: 'מדף 1 • מקום 1', kind: 'standard' },
+          { id: 's1-2', label: 'מדף 1 • מקום 2', kind: 'standard' },
+          { id: 's1-3', label: 'מדף 1 • מקום 3', kind: 'standard' },
+          { id: 's1-4', label: 'מדף 1 • מקום 4', kind: 'standard' },
+          { id: 's1-5', label: 'מדף 1 • מקום 5', kind: 'standard' },
+          { id: 's1-side', label: 'מדף 1 • 90° לרוחב (שמאל)', kind: 'side90' }
+        ]
+      },
+      {
+        shelf: 2,
+        title: 'מדף 2',
+        subtitle: '7 מקומות',
+        type: 'standard-7',
+        slots: Array.from({ length: 7 }, (_, i) => ({ id: `s2-${i+1}`, label: `מדף 2 • מקום ${i+1}`, kind: 'standard' }))
+      },
+      {
+        shelf: 3,
+        title: 'מדף 3',
+        subtitle: '7 מקומות',
+        type: 'standard-7',
+        slots: Array.from({ length: 7 }, (_, i) => ({ id: `s3-${i+1}`, label: `מדף 3 • מקום ${i+1}`, kind: 'standard' }))
+      },
+      {
+        shelf: 4,
+        title: 'מדף 4',
+        subtitle: '7 מקומות',
+        type: 'standard-7',
+        slots: Array.from({ length: 7 }, (_, i) => ({ id: `s4-${i+1}`, label: `מדף 4 • מקום ${i+1}`, kind: 'standard' }))
+      },
+      {
+        shelf: 5,
+        title: 'מדף 5',
+        subtitle: '7 מקומות',
+        type: 'standard-7',
+        slots: Array.from({ length: 7 }, (_, i) => ({ id: `s5-${i+1}`, label: `מדף 5 • מקום ${i+1}`, kind: 'standard' }))
+      },
+      {
+        shelf: 6,
+        title: 'מדף 6',
+        subtitle: '7 מקומות',
+        type: 'standard-7',
+        slots: Array.from({ length: 7 }, (_, i) => ({ id: `s6-${i+1}`, label: `מדף 6 • מקום ${i+1}`, kind: 'standard' }))
+      },
+      {
+        shelf: 7,
+        title: 'מדף 7',
+        subtitle: '5 מקומות (2 מימין חסומים)',
+        type: 'blocked-right-2',
+        slots: [
+          { id: 's7-b1', label: 'חסום', kind: 'blocked' },
+          { id: 's7-b2', label: 'חסום', kind: 'blocked' },
+          { id: 's7-1', label: 'מדף 7 • מקום 1', kind: 'standard' },
+          { id: 's7-2', label: 'מדף 7 • מקום 2', kind: 'standard' },
+          { id: 's7-3', label: 'מדף 7 • מקום 3', kind: 'standard' },
+          { id: 's7-4', label: 'מדף 7 • מקום 4', kind: 'standard' },
+          { id: 's7-5', label: 'מדף 7 • מקום 5', kind: 'standard' }
+        ]
+      },
+      {
+        shelf: 8,
+        title: 'מדף 8 • תחתון ללא רשת',
+        subtitle: 'שכיבה במקביל לדלת • 2 מגנום + 1 רגיל',
+        type: 'bottom-solid',
+        slots: [
+          { id: 's8-m1', label: 'מדף 8 • מגנום 1 (1.5L)', kind: 'magnum', hint: 'מגנום 1.5L' },
+          { id: 's8-m2', label: 'מדף 8 • מגנום 2 (1.5L)', kind: 'magnum', hint: 'מגנום 1.5L' },
+          { id: 's8-s1', label: 'מדף 8 • רגיל (750ml)', kind: 'horizontal-std', hint: 'רגיל 750ml' }
+        ]
+      }
     ];
 
-    // =========================================================================
-    // 36 PRE-LOADED WINES (INCLUDING COS D'ESTOURNEL 2016 MANUAL HOLD OVERRIDE)
-    // =========================================================================
-    function getInitialWines() {
-      return [
-        { id: 'w1', name: "Château Cos d'Estournel", winery: "Cos d'Estournel", vintage: 2016, region: 'Saint-Estèphe, Bordeaux', type: 'אדום', size: '750ml', drinkFrom: 2026, drinkTo: 2060, statusMode: 'manual', manualStatus: 'hold', notes: 'חלון פרקר 2026–2060, מסומן ידנית לשמירה עד 2030.' },
-        { id: 'w2', name: 'Castel Grand Vin', winery: 'יקב קסטל', vintage: 2019, region: 'הרי יהודה', type: 'אדום', size: '750ml', drinkFrom: 2024, drinkTo: 2034, statusMode: 'auto', manualStatus: 'ready', notes: 'בלנד בורדו קלאסי, מוכן ומרשים.' },
-        { id: 'w3', name: 'Castel Grand Vin (מגנום)', winery: 'יקב קסטל', vintage: 2018, region: 'הרי יהודה', type: 'אדום', size: '1.5L', drinkFrom: 2027, drinkTo: 2040, statusMode: 'auto', manualStatus: 'soon', notes: 'בקבוק מגנום — מתאים למדף 8.' },
-        { id: 'w4', name: 'יער יתיר', winery: 'יקב יתיר', vintage: 2019, region: 'יער יתיר', type: 'אדום', size: '750ml', drinkFrom: 2025, drinkTo: 2035, statusMode: 'auto', manualStatus: 'ready', notes: 'קברנה ופטי ורדו.' },
-        { id: 'w5', name: 'יער יתיר', winery: 'יקב יתיר', vintage: 2021, region: 'יער יתיר', type: 'אדום', size: '750ml', drinkFrom: 2027, drinkTo: 2038, statusMode: 'auto', manualStatus: 'soon', notes: 'עדיין צעיר, בקרוב ייפתח.' },
-        { id: 'w6', name: 'Flam Noble', winery: 'יקב פלם', vintage: 2020, region: 'הרי יהודה', type: 'אדום', size: '750ml', drinkFrom: 2025, drinkTo: 2034, statusMode: 'auto', manualStatus: 'ready', notes: '' },
-        { id: 'w7', name: 'Tzora Misty Hills', winery: 'יקב צרעה', vintage: 2021, region: 'הרי יהודה', type: 'אדום', size: '750ml', drinkFrom: 2026, drinkTo: 2036, statusMode: 'auto', manualStatus: 'ready', notes: 'כרם שורש.' },
-        { id: 'w8', name: 'Margalit Enigma', winery: 'יקב מרגלית', vintage: 2020, region: 'בנימינה', type: 'אדום', size: '750ml', drinkFrom: 2025, drinkTo: 2033, statusMode: 'auto', manualStatus: 'ready', notes: '' },
-        { id: 'w9', name: 'Margalit Cabernet Sauvignon', winery: 'יקב מרגלית', vintage: 2022, region: 'בנימינה', type: 'אדום', size: '750ml', drinkFrom: 2028, drinkTo: 2038, statusMode: 'auto', manualStatus: 'hold', notes: 'לשמור ליישון.' },
-        { id: 'w10', name: 'Yarden Katzrin', winery: 'יקב רמת הגולן', vintage: 2018, region: 'רמת הגולן', type: 'אדום', size: '750ml', drinkFrom: 2024, drinkTo: 2036, statusMode: 'auto', manualStatus: 'ready', notes: '' },
-        { id: 'w11', name: 'Yarden Rom', winery: 'יקב רמת הגולן', vintage: 2019, region: 'רמת הגולן', type: 'אדום', size: '750ml', drinkFrom: 2025, drinkTo: 2035, statusMode: 'auto', manualStatus: 'ready', notes: '' },
-        { id: 'w12', name: 'Château Léoville Barton', winery: 'Léoville Barton', vintage: 2018, region: 'Saint-Julien, Bordeaux', type: 'אדום', size: '750ml', drinkFrom: 2028, drinkTo: 2050, statusMode: 'auto', manualStatus: 'hold', notes: 'קלאסיקה ארוכת טווח.' },
-        { id: 'w13', name: 'Château Lynch-Bages', winery: 'Lynch-Bages', vintage: 2019, region: 'Pauillac, Bordeaux', type: 'אדום', size: '750ml', drinkFrom: 2027, drinkTo: 2048, statusMode: 'auto', manualStatus: 'soon', notes: '' },
-        { id: 'w14', name: 'Château Pontet-Canet', winery: 'Pontet-Canet', vintage: 2016, region: 'Pauillac, Bordeaux', type: 'אדום', size: '750ml', drinkFrom: 2026, drinkTo: 2055, statusMode: 'auto', manualStatus: 'ready', notes: 'בציר אדיר.' },
-        { id: 'w15', name: 'Château Montrose', winery: 'Montrose', vintage: 2019, region: 'Saint-Estèphe, Bordeaux', type: 'אדום', size: '750ml', drinkFrom: 2029, drinkTo: 2060, statusMode: 'auto', manualStatus: 'hold', notes: '' },
-        { id: 'w16', name: 'Tignanello', winery: 'Antinori', vintage: 2019, region: 'טוסקנה, איטליה', type: 'אדום', size: '750ml', drinkFrom: 2025, drinkTo: 2040, statusMode: 'auto', manualStatus: 'ready', notes: 'סופר טוסקן.' },
-        { id: 'w17', name: 'Tignanello (מגנום)', winery: 'Antinori', vintage: 2020, region: 'טוסקנה, איטליה', type: 'אדום', size: '1.5L', drinkFrom: 2028, drinkTo: 2045, statusMode: 'auto', manualStatus: 'hold', notes: 'בקבוק מגנום — מתאים למדף 8.' },
-        { id: 'w18', name: 'Sassicaia', winery: 'Tenuta San Guido', vintage: 2018, region: 'Bolgheri, איטליה', type: 'אדום', size: '750ml', drinkFrom: 2026, drinkTo: 2045, statusMode: 'auto', manualStatus: 'ready', notes: '' },
-        { id: 'w19', name: 'Brunello di Montalcino', winery: 'Biondi-Santi', vintage: 2017, region: 'טוסקנה, איטליה', type: 'אדום', size: '750ml', drinkFrom: 2026, drinkTo: 2042, statusMode: 'auto', manualStatus: 'ready', notes: '' },
-        { id: 'w20', name: 'Barolo Cannubi', winery: 'Giacomo Fenocchio', vintage: 2019, region: 'פיימונטה, איטליה', type: 'אדום', size: '750ml', drinkFrom: 2027, drinkTo: 2042, statusMode: 'auto', manualStatus: 'soon', notes: '' },
-        { id: 'w21', name: 'Barolo Monfortino', winery: 'Giacomo Conterno', vintage: 2015, region: 'פיימונטה, איטליה', type: 'אדום', size: '750ml', drinkFrom: 2028, drinkTo: 2055, statusMode: 'auto', manualStatus: 'hold', notes: '' },
-        { id: 'w22', name: 'Amarone della Valpolicella', winery: 'Allegrini', vintage: 2018, region: 'ונטו, איטליה', type: 'אדום', size: '750ml', drinkFrom: 2024, drinkTo: 2036, statusMode: 'auto', manualStatus: 'ready', notes: '' },
-        { id: 'w23', name: 'Vega Sicilia Valbuena 5°', winery: 'Vega Sicilia', vintage: 2018, region: 'Ribera del Duero', type: 'אדום', size: '750ml', drinkFrom: 2025, drinkTo: 2038, statusMode: 'auto', manualStatus: 'ready', notes: '' },
-        { id: 'w24', name: 'Viña Tondonia Reserva', winery: 'López de Heredia', vintage: 2012, region: 'Rioja, ספרד', type: 'אדום', size: '750ml', drinkFrom: 2023, drinkTo: 2035, statusMode: 'auto', manualStatus: 'ready', notes: '' },
-        { id: 'w25', name: 'Châteauneuf-du-Pape', winery: 'Château de Beaucastel', vintage: 2020, region: 'עמק הרון, צרפת', type: 'אדום', size: '750ml', drinkFrom: 2026, drinkTo: 2040, statusMode: 'auto', manualStatus: 'ready', notes: '' },
-        { id: 'w26', name: 'Côte-Rôtie Brune et Blonde', winery: 'E. Guigal', vintage: 2019, region: 'עמק הרון, צרפת', type: 'אדום', size: '750ml', drinkFrom: 2025, drinkTo: 2035, statusMode: 'auto', manualStatus: 'ready', notes: '' },
-        { id: 'w27', name: 'Gevrey-Chambertin', winery: 'Domaine Armand Rousseau', vintage: 2020, region: 'בורגון, צרפת', type: 'אדום', size: '750ml', drinkFrom: 2027, drinkTo: 2042, statusMode: 'auto', manualStatus: 'soon', notes: '' },
-        { id: 'w28', name: 'Chambolle-Musigny', winery: 'Domaine Georges Roumier', vintage: 2021, region: 'בורגון, צרפת', type: 'אדום', size: '750ml', drinkFrom: 2028, drinkTo: 2042, statusMode: 'auto', manualStatus: 'hold', notes: '' },
-        { id: 'w29', name: 'Opus One', winery: 'Opus One Winery', vintage: 2019, region: 'Napa Valley', type: 'אדום', size: '750ml', drinkFrom: 2026, drinkTo: 2044, statusMode: 'auto', manualStatus: 'ready', notes: '' },
-        { id: 'w30', name: 'Caymus Cabernet Sauvignon', winery: 'Caymus Vineyards', vintage: 2021, region: 'Napa Valley', type: 'אדום', size: '750ml', drinkFrom: 2024, drinkTo: 2030, statusMode: 'auto', manualStatus: 'ready', notes: '' },
-        { id: 'w31', name: 'Ridge Monte Bello', winery: 'Ridge Vineyards', vintage: 2019, region: 'Santa Cruz Mountains', type: 'אדום', size: '750ml', drinkFrom: 2029, drinkTo: 2050, statusMode: 'auto', manualStatus: 'hold', notes: '' },
-        { id: 'w32', name: 'Chablis Premier Cru Montée de Tonnerre', winery: 'Domaine Raveneau', vintage: 2020, region: 'בורגון, צרפת', type: 'לבן', size: '750ml', drinkFrom: 2025, drinkTo: 2034, statusMode: 'auto', manualStatus: 'ready', notes: '' },
-        { id: 'w33', name: 'Meursault', winery: 'Domaine Roulot', vintage: 2021, region: 'בורגון, צרפת', type: 'לבן', size: '750ml', drinkFrom: 2026, drinkTo: 2034, statusMode: 'auto', manualStatus: 'ready', notes: '' },
-        { id: 'w34', name: 'Sphera White Signature', winery: 'יקב ספרה', vintage: 2023, region: 'הרי יהודה', type: 'לבן', size: '750ml', drinkFrom: 2024, drinkTo: 2027, statusMode: 'auto', manualStatus: 'ready', notes: '' },
-        { id: 'w35', name: 'Dom Pérignon Vintage', winery: 'Moët & Chandon', vintage: 2013, region: 'שמפאן, צרפת', type: 'מבעבע', size: '750ml', drinkFrom: 2024, drinkTo: 2040, statusMode: 'auto', manualStatus: 'ready', notes: '' },
-        { id: 'w36', name: 'Krug Grande Cuvée 171ème', winery: 'Krug', vintage: 2015, region: 'שמפאן, צרפת', type: 'מבעבע', size: '750ml', drinkFrom: 2024, drinkTo: 2038, statusMode: 'auto', manualStatus: 'ready', notes: '' }
-      ];
-    }
+    // Quick lookup map for slot labels
+    const SLOT_MAP = {};
+    FRIDGE_SHELVES.forEach(sh => sh.slots.forEach(sl => {
+      SLOT_MAP[sl.id] = { ...sl, shelf: sh.shelf };
+    }));
 
     // =========================================================================
-    // STATE MANAGEMENT & BACKWARD-COMPATIBLE STORAGE
+    // 2. PRE-LOADED 36 BOTTLES SEED DATA
     // =========================================================================
+    const SEED_WINES = [
+      { winery: "Château Cos d'Estournel", name: "Cos d'Estournel", vintage: 2016, region: "צרפת - בורדו", size: "750ml", parker: "100", window: "2026–2065 (מומלץ מ-2030)", status: "hold", value: 2250, qty: 2 },
+      { winery: "Château Pontet-Canet", name: "Pontet-Canet", vintage: 2018, region: "צרפת - בורדו", size: "750ml", parker: "98", window: "2023–2053 (מומלץ מ-2028)", status: "hold", value: 1075, qty: 1 },
+      { winery: "Fèlsina", name: "'Colonia' Chianti Classico Gran Selezione", vintage: 2016, region: "איטליה - טוסקנה", size: "750ml", parker: "98", window: "2022–2045", status: "ready", value: 825, qty: 1 },
+      { winery: "Château Smith Haut Lafitte", name: "Smith Haut Lafitte", vintage: 2017, region: "צרפת - בורדו", size: "750ml", parker: "97+", window: "2024–2057", status: "soon", value: 925, qty: 1 },
+      { winery: "G.D. Vajra", name: "Barolo 'Bricco delle Viole'", vintage: 2019, region: "איטליה - פיימונטה", size: "750ml", parker: "97+", window: "2025–2050 (מומלץ מ-2029)", status: "hold", value: 750, qty: 1 },
+      { winery: "Château La Gaffelière", name: "La Gaffelière", vintage: 2017, region: "צרפת - בורדו", size: "750ml", parker: "97", window: "2024–2054", status: "ready", value: 715, qty: 1 },
+      { winery: "Château Pontet-Canet", name: "Pontet-Canet", vintage: 2017, region: "צרפת - בורדו", size: "750ml", parker: "96", window: "2021–2048", status: "ready", value: 1025, qty: 1 },
+      { winery: "Fontodi", name: "Vigna del Sorbo", vintage: 2020, region: "איטליה - טוסקנה", size: "750ml", parker: "96", window: "2024–2048 (מומלץ מ-2028)", status: "hold", value: 565, qty: 1 },
+      { winery: "Le Chiuse", name: "Brunello di Montalcino", vintage: 2020, region: "איטליה - טוסקנה", size: "750ml", parker: "96", window: "2026–2045", status: "soon", value: 615, qty: 1 },
+      { winery: "Clos Mogador", name: "Mogador", vintage: 2018, region: "ספרד - פריוראט", size: "750ml", parker: "96", window: "2024–2040", status: "soon", value: 570, qty: 1 },
+      { winery: "Domaine Santa Duc", name: "Châteauneuf-du-Pape 'Les Saintes Vierges'", vintage: 2018, region: "צרפת - עמק הרון", size: "750ml", parker: "95", window: "2023–2035", status: "ready", value: 530, qty: 1 },
+      { winery: "יקב קסטל", name: "פטי קסטל", vintage: 2020, region: "ישראל", size: "750ml", parker: "", window: "2024–2029", status: "ready", value: 190, qty: 3 },
+      { winery: "יקב קסטל", name: "פטי קסטל", vintage: 2021, region: "ישראל", size: "750ml", parker: "", window: "2025–2030", status: "ready", value: 175, qty: 2 },
+      { winery: "יקב קסטל", name: "פטי קסטל", vintage: 2022, region: "ישראל", size: "750ml", parker: "", window: "2026–2031", status: "ready", value: 160, qty: 5 },
+      { winery: "יקב קסטל", name: "גרנד וין", vintage: 2019, region: "ישראל", size: "750ml", parker: "", window: "2026–2035", status: "soon", value: 375, qty: 1 },
+      { winery: "יקב קסטל", name: "גרנד וין", vintage: 2020, region: "ישראל", size: "750ml", parker: "", window: "2027–2038", status: "soon", value: 355, qty: 4 },
+      { winery: "יקב קסטל", name: "גרנד וין (מגנום)", vintage: 2020, region: "ישראל", size: "1.5L", parker: "", window: "2028–2042", status: "hold", value: 815, qty: 1 },
+      { winery: "יקב קסטל", name: "גרנד וין (מגנום)", vintage: 2016, region: "ישראל", size: "1.5L", parker: "", window: "2025–2036", status: "ready", value: 1150, qty: 1 },
+      { winery: "יקב קסטל", name: "גרנד וין", vintage: 2021, region: "ישראל", size: "750ml", parker: "", window: "2028–2040", status: "hold", value: 330, qty: 3 },
+      { winery: "יקב רזיאל", name: "רזיאל אדום", vintage: 2020, region: "ישראל", size: "750ml", parker: "", window: "2025–2031", status: "ready", value: 270, qty: 1 },
+      { winery: "יקב פלם", name: "פלם נובל", vintage: 2017, region: "ישראל", size: "750ml", parker: "", window: "2024–2030", status: "ready", value: 325, qty: 1 },
+      { winery: "יקב יתיר", name: "יער יתיר", vintage: 2019, region: "ישראל", size: "750ml", parker: "", window: "2026–2035", status: "soon", value: 365, qty: 1 },
+      { winery: "יקב צרעה", name: "מיסטי הילס", vintage: 2020, region: "ישראל", size: "750ml", parker: "", window: "2027–2038", status: "hold", value: 520, qty: 1 }
+    ];
+
+    const STORAGE_KEY = 'wine_fridge_s25_ultra_v1';
+
     let state = {
-      wines: [],        // All active wines (either in fridge or pending)
-      slots: {},        // Map: "shelfId-slotIndex" -> wineId
-      history: []       // Array of drunk wine records
+      bottles: [],
+      activeTab: 'fridge',
+      fridgeSearch: '',
+      fridgeFilter: 'all',
+      placementBottleId: null, // if non-null, user is choosing an empty slot on the fridge
+      placementModeType: null  // 'place' or 'move'
     };
 
-    let currentTab = 'fridge';
-    let pendingFilter = 'all';
-
-    function normalizeWine(w) {
-      const drinkFrom = Number(w.drinkFrom) || (Number(w.vintage) ? Number(w.vintage) + 4 : CURRENT_YEAR);
-      const drinkTo = Number(w.drinkTo) || (drinkFrom + 8);
-      return {
-        id: w.id || ('w_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
-        name: w.name || 'יין ללא שם',
-        winery: w.winery || '',
-        vintage: w.vintage || '',
-        region: w.region || '',
-        type: w.type || 'אדום',
-        size: w.size || '750ml',
-        drinkFrom,
-        drinkTo,
-        statusMode: w.statusMode === 'manual' ? 'manual' : 'auto',
-        manualStatus: ['ready', 'soon', 'hold', 'past'].includes(w.manualStatus) ? w.manualStatus : (w.status || 'ready'),
-        notes: w.notes || ''
-      };
+    // =========================================================================
+    // 3. STATE MANAGEMENT & PERSISTENCE
+    // =========================================================================
+    function generateId() {
+      return 'b_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
     }
 
-    function normalizeHistoryItem(h) {
-      const todayISO = getTodayISO();
-      return {
-        id: h.id || ('h_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
-        name: h.name || 'יין',
-        winery: h.winery || '',
-        vintage: h.vintage || '',
-        region: h.region || '',
-        type: h.type || 'אדום',
-        size: h.size || '750ml',
-        drunkDate: h.drunkDate || h.date || todayISO,
-        drunkWith: h.drunkWith || '',
-        rating: Number(h.rating) || 0,
-        tastingNotes: h.tastingNotes || h.notes || ''
-      };
+    function buildSeedBottles() {
+      const list = [];
+      let idx = 1;
+      SEED_WINES.forEach(w => {
+        for (let i = 0; i < w.qty; i++) {
+          list.push({
+            id: `seed_${idx++}`,
+            winery: w.winery,
+            name: w.name,
+            vintage: w.vintage,
+            region: w.region,
+            size: w.size,
+            parker: w.parker || '',
+            window: w.window || '',
+            status: w.status,
+            value: w.value,
+            notes: '',
+            slotId: null,
+            drunkAt: null,
+            rating: null,
+            tastingNote: ''
+          });
+        }
+      });
+      return list;
     }
 
     function loadState() {
-      let raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) {
-        // Check legacy keys for backward compatibility
-        for (const k of LEGACY_KEYS) {
-          const legacyRaw = localStorage.getItem(k);
-          if (legacyRaw) {
-            raw = legacyRaw;
-            break;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.bottles)) {
+            state.bottles = parsed.bottles;
+            return;
           }
         }
+      } catch (e) {
+        console.error('Failed to load state:', e);
       }
-
-      if (raw) {
-        try {
-          const parsed = JSON.parse(raw);
-          state.wines = Array.isArray(parsed.wines) ? parsed.wines.map(normalizeWine) : getInitialWines();
-          state.slots = parsed.slots && typeof parsed.slots === 'object' ? parsed.slots : {};
-          state.history = Array.isArray(parsed.history) ? parsed.history.map(normalizeHistoryItem) : [];
-          saveState();
-          return;
-        } catch (err) {
-          console.error('Failed to parse saved state:', err);
-        }
-      }
-
-      // First run
-      state = {
-        wines: getInitialWines(),
-        slots: {},
-        history: []
-      };
+      state.bottles = buildSeedBottles();
       saveState();
     }
 
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (err) {
-        showToast('שגיאה בשמירה מקומית');
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ bottles: state.bottles }));
+      } catch (e) {
+        console.error('Failed to save state:', e);
       }
     }
 
     // =========================================================================
-    // AUTOMATIC STATUS & COLOR CALCULATION BY DRINKING WINDOW
+    // 4. HELPERS
     // =========================================================================
-    function computeWineStatus(wine) {
-      if (wine.statusMode === 'manual') {
-        const map = {
-          ready: { code: 'ready', label: 'מוכן לשתייה', colorClass: 'status-ready', badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40', dot: 'bg-emerald-400', modeLabel: 'ידני' },
-          soon: { code: 'soon', label: 'בקרוב לשתייה', colorClass: 'status-soon', badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-500/40', dot: 'bg-amber-400', modeLabel: 'ידני' },
-          past: { code: 'past', label: 'מעבר לשיא', colorClass: 'status-past', badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-500/40', dot: 'bg-amber-400', modeLabel: 'ידני' },
-          hold: { code: 'hold', label: 'לשמור', colorClass: 'status-hold', badgeClass: 'bg-rose-500/20 text-rose-300 border-rose-500/40', dot: 'bg-rose-500', modeLabel: 'ידני' }
-        };
-        return map[wine.manualStatus] || map.ready;
-      }
-
-      // Automatic calculation based on CURRENT_YEAR
-      const from = Number(wine.drinkFrom);
-      const to = Number(wine.drinkTo);
-
-      if (CURRENT_YEAR >= from && CURRENT_YEAR <= to) {
-        return { code: 'ready', label: 'מוכן לשתייה', colorClass: 'status-ready', badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40', dot: 'bg-emerald-400', modeLabel: 'אוטומטי' };
-      }
-      if (CURRENT_YEAR === from - 1) {
-        return { code: 'soon', label: 'בקרוב (שנה לפתיחה)', colorClass: 'status-soon', badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-500/40', dot: 'bg-amber-400', modeLabel: 'אוטומטי' };
-      }
-      if (CURRENT_YEAR > to) {
-        return { code: 'past', label: 'מעבר לשיא', colorClass: 'status-past', badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-500/40', dot: 'bg-amber-400', modeLabel: 'אוטומטי' };
-      }
-      return { code: 'hold', label: 'לשמור', colorClass: 'status-hold', badgeClass: 'bg-rose-500/20 text-rose-300 border-rose-500/40', dot: 'bg-rose-500', modeLabel: 'אוטומטי' };
+    function statusMeta(status) {
+      if (status === 'ready') return { label: 'מוכן לשתייה', ring: 'ring-ready', dot: 'bg-emerald-500', text: 'text-emerald-400', bg: 'bg-emerald-500/15 border-emerald-500/30' };
+      if (status === 'soon') return { label: 'מתקרב לשיא', ring: 'ring-soon', dot: 'bg-amber-500', text: 'text-amber-400', bg: 'bg-amber-500/15 border-amber-500/30' };
+      return { label: 'לשמור ליישון', ring: 'ring-hold', dot: 'bg-red-500', text: 'text-red-400', bg: 'bg-red-500/15 border-red-500/30' };
     }
 
-    // =========================================================================
-    // HELPERS
-    // =========================================================================
-    function getTodayISO() {
-      const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
+    function shortLabel(b) {
+      const n = b.name.replace(/['"]/g, '');
+      if (n.length <= 10) return n;
+      return n.slice(0, 9) + '…';
     }
 
-    function formatHebrewDate(isoStr) {
-      if (!isoStr) return '';
-      const parts = isoStr.split('-');
-      if (parts.length !== 3) return isoStr;
-      const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-      if (isNaN(d.getTime())) return isoStr;
-      return d.toLocaleDateString('he-IL', { day: 'numeric', month: 'long', year: 'numeric' });
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function getAssignedWineIds() {
-      return new Set(Object.values(state.slots));
-    }
-
-    function getWineById(id) {
-      return state.wines.find(w => w.id === id);
-    }
-
-    function getSlotKeyForWine(wineId) {
-      return Object.keys(state.slots).find(k => state.slots[k] === wineId) || null;
-    }
-
-    function formatSlotLabel(slotKey) {
-      if (!slotKey) return '';
-      const [shelfId, idx] = slotKey.split('-').map(Number);
-      if (shelfId === 1 && idx === 6) return 'מדף 1 • צד שמאל (90°)';
-      if (shelfId === 8) {
-        if (idx <= 2) return `מדף 8 • מגנום ${idx}`;
-        return 'מדף 8 • רגיל בשכיבה';
-      }
-      return `מדף ${shelfId} • מקום ${idx}`;
+    function formatNIS(val) {
+      return '₪' + (Number(val) || 0).toLocaleString('he-IL');
     }
 
     function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.remove('opacity-0');
-      t.classList.add('opacity-100');
+      const toast = document.getElementById('toast');
+      const inner = document.getElementById('toastInner');
+      inner.textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => {
-        t.classList.remove('opacity-100');
-        t.classList.add('opacity-0');
-      }, 2600);
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function getActiveBottles() {
+      return state.bottles.filter(b => !b.drunkAt);
+    }
+
+    function getBottleInSlot(slotId) {
+      return state.bottles.find(b => !b.drunkAt && b.slotId === slotId) || null;
+    }
+
+    function matchesFridgeFilter(b) {
+      const q = state.fridgeSearch.trim().toLowerCase();
+      const f = state.fridgeFilter;
+
+      let filterOk = true;
+      if (f === 'ready' || f === 'soon' || f === 'hold') {
+        filterOk = b.status === f;
+      } else if (f === 'magnum') {
+        filterOk = b.size === '1.5L';
+      }
+
+      let searchOk = true;
+      if (q) {
+        const hay = `${b.winery} ${b.name} ${b.vintage} ${b.region} ${b.notes}`.toLowerCase();
+        searchOk = hay.includes(q);
+      }
+
+      return filterOk && searchOk;
     }
 
     // =========================================================================
-    // NAVIGATION
+    // 5. NAVIGATION & PLACEMENT MODE
     // =========================================================================
     function switchTab(tab) {
-      currentTab = tab;
-      ['fridge', 'pending', 'history', 'backup'].forEach(t => {
+      state.activeTab = tab;
+      ['fridge', 'unassigned', 'inventory', 'history'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
-        const btn = document.getElementById(`nav-${t}`);
-        if (t === tab) {
-          btn.classList.add('text-gold-300', 'bg-cellar-800/80');
-          btn.classList.remove('text-stone-400');
-        } else {
-          btn.classList.remove('text-gold-300', 'bg-cellar-800/80');
-          btn.classList.add('text-stone-400');
-        }
       });
-      document.getElementById('app-scroll').scrollTop = 0;
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        btn.classList.toggle('text-goldLight', isActive);
+        btn.classList.toggle('text-white/50', !isActive);
+      });
       renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // =========================================================================
-    // RENDERING
-    // =========================================================================
-    function renderAll() {
-      document.getElementById('current-year-badge').textContent = CURRENT_YEAR;
-      document.getElementById('backup-year-text').textContent = CURRENT_YEAR;
+    function startPlacementMode(bottleId, type = 'place') {
+      const bottle = state.bottles.find(b => b.id === bottleId);
+      if (!bottle) return;
+      closeModal();
+      state.placementBottleId = bottleId;
+      state.placementModeType = type;
+      switchTab('fridge');
+      updatePlacementBanner();
       renderFridge();
-      renderPending();
-      renderHistory();
-      updateBadges();
     }
 
-    function updateBadges() {
-      const assignedIds = getAssignedWineIds();
-      const pendingCount = state.wines.filter(w => !assignedIds.has(w.id)).length;
-      const inFridgeCount = assignedIds.size;
+    function cancelPlacementMode() {
+      state.placementBottleId = null;
+      state.placementModeType = null;
+      updatePlacementBanner();
+      renderFridge();
+    }
 
-      document.getElementById('header-count-badge').textContent = `${inFridgeCount} במקרר`;
-      const pendingBadge = document.getElementById('nav-pending-badge');
-      pendingBadge.textContent = pendingCount;
-      pendingBadge.classList.toggle('hidden', pendingCount === 0);
-      document.getElementById('history-count-pill').textContent = `${state.history.length} בקבוקים`;
+    function updatePlacementBanner() {
+      const banner = document.getElementById('placementBanner');
+      if (!state.placementBottleId) {
+        banner.classList.add('hidden');
+        return;
+      }
+      const bottle = state.bottles.find(b => b.id === state.placementBottleId);
+      if (!bottle) {
+        banner.classList.add('hidden');
+        return;
+      }
+      document.getElementById('placementBannerTitle').textContent =
+        state.placementModeType === 'move' ? 'בחר משבצת פנויה להעברת הבקבוק' : 'בחר משבצת פנויה לשיבוץ הבקבוק';
+      document.getElementById('placementBannerSubtitle').textContent =
+        `${bottle.winery} • ${bottle.name} ${bottle.vintage} (${bottle.size})`;
+      banner.classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 6. RENDER FRIDGE TAB
+    // =========================================================================
+    function handleFridgeSearch(val) {
+      state.fridgeSearch = val;
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !val);
+      renderFridge();
+    }
+
+    function clearFridgeSearch() {
+      state.fridgeSearch = '';
+      document.getElementById('fridgeSearchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderFridge();
+    }
+
+    function setFridgeFilter(f) {
+      state.fridgeFilter = f;
+      updateFilterPills();
+      renderFridge();
+    }
+
+    function updateFilterPills() {
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        const active = btn.dataset.filter === state.fridgeFilter;
+        btn.className = `filter-pill px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition flex items-center gap-1.5 ${
+          active
+            ? 'bg-burgundy border-gold/60 text-white shadow'
+            : 'bg-card border-white/10 text-white/65'
+        }`;
+      });
     }
 
     function renderFridge() {
-      const container = document.getElementById('fridge-shelves-container');
-      let readyCount = 0, soonCount = 0, holdCount = 0, totalSlots = 0, filledSlots = 0;
+      const container = document.getElementById('fridgeShelvesContainer');
+      const hasQuery = state.fridgeSearch.trim().length > 0 || state.fridgeFilter !== 'all';
+      const isPlacing = Boolean(state.placementBottleId);
 
-      const html = SHELF_CONFIG.map(shelf => {
-        totalSlots += shelf.slots;
-        let slotsHtml = '';
+      let html = '';
 
-        if (shelf.type === 'top-side') {
-          // Shelf 1: 5 standard slots (right to left) + 1 side slot rotated 90 deg on the left
-          let regularSlots = '';
-          for (let i = 1; i <= 5; i++) {
-            const key = `${shelf.id}-${i}`;
-            const res = renderSlotCircle(key, i);
-            regularSlots += res.html;
-            if (res.status) {
-              filledSlots++;
-              if (res.status === 'ready') readyCount++;
-              else if (res.status === 'hold') holdCount++;
-              else soonCount++;
-            }
-          }
-          const sideKey = `${shelf.id}-6`;
-          const sideWineId = state.slots[sideKey];
-          const sideWine = sideWineId ? getWineById(sideWineId) : null;
-          let sideHtml = '';
-          if (sideWine) {
-            const st = computeWineStatus(sideWine);
-            filledSlots++;
-            if (st.code === 'ready') readyCount++;
-            else if (st.code === 'hold') holdCount++;
-            else soonCount++;
-            sideHtml = `
-              <button onclick="openSlotModal('${sideKey}')" class="${st.colorClass} border w-14 h-9 rounded-xl flex flex-col items-center justify-center px-1 active:scale-95 transition shrink-0" title="${escapeHtml(sideWine.name)}">
-                <span class="text-[9px] font-bold text-white leading-none truncate w-full text-center">${escapeHtml(sideWine.vintage || '90°')}</span>
-                <span class="text-[8px] text-white/90 truncate w-full text-center">${escapeHtml(sideWine.name.slice(0, 7))}</span>
-              </button>
-            `;
-          } else {
-            sideHtml = `
-              <button onclick="openSlotModal('${sideKey}')" class="slot-empty w-14 h-9 rounded-xl flex flex-col items-center justify-center text-[9px] text-gold-300/70 shrink-0 transition">
-                <span>90°</span>
-              </button>
-            `;
-          }
+      FRIDGE_SHELVES.forEach(sh => {
+        const occupiedOnShelf = sh.slots.filter(sl => sl.kind !== 'blocked' && getBottleInSlot(sl.id)).length;
+        const usableOnShelf = sh.slots.filter(sl => sl.kind !== 'blocked').length;
 
-          slotsHtml = `
-            <div class="flex items-center justify-between gap-1.5">
-              <div class="grid grid-cols-5 gap-1.5 flex-1">${regularSlots}</div>
-              <div class="pr-1.5 border-r border-gold-400/20 flex items-center">${sideHtml}</div>
+        html += `<div class="rounded-2xl p-2 ${sh.type === 'bottom-solid' ? 'bg-[#1a1419] border border-gold/25' : 'shelf-rack-bg'}">`;
+        // Shelf Header
+        html += `
+          <div class="flex items-center justify-between mb-2 px-1">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] font-bold text-goldLight">${sh.title}</span>
+              <span class="text-[10px] text-white/45">• ${sh.subtitle}</span>
             </div>
-          `;
-        } else if (shelf.type === 'standard') {
-          let row = '';
-          for (let i = 1; i <= 7; i++) {
-            const key = `${shelf.id}-${i}`;
-            const res = renderSlotCircle(key, i);
-            row += res.html;
-            if (res.status) {
-              filledSlots++;
-              if (res.status === 'ready') readyCount++;
-              else if (res.status === 'hold') holdCount++;
-              else soonCount++;
-            }
-          }
-          slotsHtml = `<div class="grid grid-cols-7 gap-1.5">${row}</div>`;
-        } else if (shelf.type === 'blocked-right') {
-          // Shelf 7: 2 blocked slots on the right + 5 active slots on the left (in RTL, first items are on the right!)
-          let row = '';
-          for (let b = 1; b <= 2; b++) {
-            row += `
-              <div class="slot-blocked aspect-square rounded-full flex items-center justify-center text-[9px] text-stone-600">
-                ✕
-              </div>
-            `;
-          }
-          for (let i = 1; i <= 5; i++) {
-            const key = `${shelf.id}-${i}`;
-            const res = renderSlotCircle(key, i);
-            row += res.html;
-            if (res.status) {
-              filledSlots++;
-              if (res.status === 'ready') readyCount++;
-              else if (res.status === 'hold') holdCount++;
-              else soonCount++;
-            }
-          }
-          slotsHtml = `<div class="grid grid-cols-7 gap-1.5">${row}</div>`;
-        } else if (shelf.type === 'bottom-floor') {
-          // Shelf 8: Bottom floor without rack — 2 Magnums + 1 Regular lying parallel to the door
-          const configs = [
-            { idx: 1, label: 'מגנום 1 (1.5L)', span: 'col-span-2' },
-            { idx: 2, label: 'מגנום 2 (1.5L)', span: 'col-span-2' },
-            { idx: 3, label: 'רגיל בשכיבה', span: 'col-span-2' }
-          ];
-          let row = '';
-          configs.forEach(cfg => {
-            const key = `${shelf.id}-${cfg.idx}`;
-            const wineId = state.slots[key];
-            const wine = wineId ? getWineById(wineId) : null;
-            if (wine) {
-              const st = computeWineStatus(wine);
-              filledSlots++;
-              if (st.code === 'ready') readyCount++;
-              else if (st.code === 'hold') holdCount++;
-              else soonCount++;
-              row += `
-                <button onclick="openSlotModal('${key}')" class="${st.colorClass} border rounded-2xl px-3 py-2.5 flex items-center justify-between text-right active:scale-[0.98] transition w-full">
-                  <div class="min-w-0">
-                    <div class="text-xs font-bold text-white truncate">${escapeHtml(wine.name)} ${escapeHtml(wine.vintage)}</div>
-                    <div class="text-[10px] text-white/85 truncate">${cfg.label} • ${st.label}</div>
+            <span class="text-[10px] font-semibold text-white/50">${occupiedOnShelf}/${usableOnShelf}</span>
+          </div>
+        `;
+
+        // Shelf Slots Layout
+        if (sh.type === 'top-special') {
+          // 5 circular slots + 1 special 90-degree slot on the front-left
+          const stdSlots = sh.slots.slice(0, 5);
+          const sideSlot = sh.slots[5];
+          html += `<div class="grid grid-cols-5 gap-1.5 justify-items-center mb-2">`;
+          stdSlots.forEach(sl => { html += renderCircleSlot(sl, hasQuery, isPlacing); });
+          html += `</div>`;
+
+          // Front-left 90-degree slot
+          html += `<div class="flex justify-end pl-0.5 mb-1.5">`;
+          html += renderSide90Slot(sideSlot, hasQuery, isPlacing);
+          html += `</div>`;
+        } else if (sh.type === 'standard-7' || sh.type === 'blocked-right-2') {
+          html += `<div class="grid grid-cols-7 gap-1 justify-items-center mb-1.5">`;
+          sh.slots.forEach(sl => {
+            if (sl.kind === 'blocked') {
+              html += `
+                <div class="flex flex-col items-center w-full">
+                  <div class="w-10 h-10 rounded-full slot-blocked flex flex-col items-center justify-center text-white/30">
+                    <span class="text-[11px] leading-none">✕</span>
+                    <span class="text-[8px] mt-0.5">חסום</span>
                   </div>
-                  <span class="text-sm mr-2 shrink-0">🍾</span>
-                </button>
+                </div>
               `;
             } else {
-              row += `
-                <button onclick="openSlotModal('${key}')" class="slot-empty rounded-2xl px-3 py-2.5 flex items-center justify-between text-gold-300/70 w-full transition">
-                  <span class="text-xs font-medium">${cfg.label}</span>
-                  <span class="text-[11px]">+ שבץ</span>
-                </button>
-              `;
+              html += renderCircleSlot(sl, hasQuery, isPlacing, true);
             }
           });
-          slotsHtml = `<div class="space-y-2">${row}</div>`;
+          html += `</div>`;
+        } else if (sh.type === 'bottom-solid') {
+          // 3 horizontal side-profile slots (2 magnums + 1 standard)
+          html += `<div class="space-y-2 pt-0.5">`;
+          sh.slots.forEach(sl => {
+            html += renderBottomHorizontalSlot(sl, hasQuery, isPlacing);
+          });
+          html += `</div>`;
         }
 
-        return `
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between px-1">
-              <span class="text-[11px] font-bold text-stone-300">${shelf.name}</span>
-              ${shelf.note ? `<span class="text-[10px] text-stone-500">${shelf.note}</span>` : ''}
-            </div>
-            <div class="${shelf.type === 'bottom-floor' ? 'bg-cellar-950/70 border border-gold-400/15 rounded-2xl p-2.5' : 'px-1 pb-2'}">
-              ${slotsHtml}
-            </div>
-            ${shelf.type !== 'bottom-floor' ? '<div class="shelf-rail h-2 rounded-full"></div>' : ''}
-          </div>
-        `;
-      }).join('');
+        // Wood/metal shelf rail for upper 7 shelves
+        if (sh.type !== 'bottom-solid') {
+          html += `<div class="shelf-rail mt-1"></div>`;
+        }
+
+        html += `</div>`;
+      });
 
       container.innerHTML = html;
-      document.getElementById('stat-ready').textContent = readyCount;
-      document.getElementById('stat-soon').textContent = soonCount;
-      document.getElementById('stat-hold').textContent = holdCount;
-      document.getElementById('stat-empty').textContent = totalSlots - filledSlots;
     }
 
-    function renderSlotCircle(slotKey, indexNum) {
-      const wineId = state.slots[slotKey];
-      const wine = wineId ? getWineById(wineId) : null;
-      if (!wine) {
-        return {
-          status: null,
-          html: `
-            <button onclick="openSlotModal('${slotKey}')" class="slot-empty aspect-square rounded-full flex items-center justify-center text-[10px] text-stone-500 font-medium transition">
-              ${indexNum}
-            </button>
-          `
-        };
-      }
-      const st = computeWineStatus(wine);
-      return {
-        status: st.code,
-        html: `
-          <button onclick="openSlotModal('${slotKey}')" class="${st.colorClass} border aspect-square rounded-full flex flex-col items-center justify-center p-0.5 active:scale-90 transition relative" title="${escapeHtml(wine.name)}">
-            <span class="text-[9px] font-extrabold text-white leading-none">${escapeHtml(String(wine.vintage || '').slice(-2) || '🍷')}</span>
-            <span class="text-[7px] text-white/90 truncate max-w-[90%] leading-tight mt-0.5">${escapeHtml(wine.name.slice(0, 5))}</span>
+    function renderCircleSlot(sl, hasQuery, isPlacing, compact = false) {
+      const bottle = getBottleInSlot(sl.id);
+      const sizeClass = compact ? 'w-10 h-10' : 'w-11 h-11';
+
+      if (!bottle) {
+        return `
+          <button onclick="onSlotTap('${sl.id}')" class="flex flex-col items-center w-full group focus:outline-none">
+            <div class="${sizeClass} rounded-full border border-dashed border-white/20 bg-white/[0.02] flex items-center justify-center text-white/30 text-sm transition ${isPlacing ? 'placement-target text-goldLight' : 'hover:border-gold/50'}">
+              +
+            </div>
           </button>
-        `
-      };
-    }
-
-    function setPendingFilter(filter) {
-      pendingFilter = filter;
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        btn.classList.remove('bg-gold-500', 'text-cellar-950');
-        btn.classList.add('bg-cellar-900');
-      });
-      const active = document.getElementById(`filter-${filter}`);
-      active.classList.remove('bg-cellar-900');
-      active.classList.add('bg-gold-500', 'text-cellar-950');
-      renderPending();
-    }
-
-    function renderPending() {
-      const listEl = document.getElementById('pending-list');
-      const query = (document.getElementById('pending-search')?.value || '').trim().toLowerCase();
-      const assignedIds = getAssignedWineIds();
-
-      let pending = state.wines.filter(w => !assignedIds.has(w.id));
-
-      if (query) {
-        pending = pending.filter(w =>
-          (w.name || '').toLowerCase().includes(query) ||
-          (w.winery || '').toLowerCase().includes(query) ||
-          (w.region || '').toLowerCase().includes(query) ||
-          String(w.vintage || '').includes(query)
-        );
-      }
-
-      if (pendingFilter !== 'all') {
-        pending = pending.filter(w => {
-          const code = computeWineStatus(w).code;
-          if (pendingFilter === 'soon') return code === 'soon' || code === 'past';
-          return code === pendingFilter;
-        });
-      }
-
-      if (pending.length === 0) {
-        listEl.innerHTML = `
-          <div class="text-center py-12 bg-cellar-800/50 rounded-2xl border border-gold-400/10">
-            <div class="text-3xl mb-2">🍾</div>
-            <p class="text-sm text-stone-300 font-medium">אין בקבוקים ממתינים תואמים</p>
-            <p class="text-xs text-stone-500 mt-1">לחץ על כפתור ה-+ להוספת יין חדש</p>
-          </div>
         `;
-        return;
       }
 
-      listEl.innerHTML = pending.map(w => {
-        const st = computeWineStatus(w);
+      const meta = statusMeta(bottle.status);
+      const isMatch = matchesFridgeFilter(bottle);
+      const filterClass = hasQuery ? (isMatch ? 'match-glow' : 'match-dim') : '';
+
+      return `
+        <button onclick="onSlotTap('${sl.id}')" class="flex flex-col items-center w-full focus:outline-none">
+          <div class="${sizeClass} rounded-full bottle-circle ${meta.ring} ${filterClass} flex flex-col items-center justify-center p-0.5 relative">
+            <span class="text-[10px] font-extrabold text-white leading-none">${bottle.vintage}</span>
+            ${bottle.size === '1.5L' ? '<span class="text-[7px] text-goldLight font-bold leading-none mt-0.5">MAG</span>' : ''}
+          </div>
+          <span class="text-[9px] text-white/75 truncate max-w-[44px] mt-1 leading-tight ${hasQuery && !isMatch ? 'opacity-25' : ''}">${shortLabel(bottle)}</span>
+        </button>
+      `;
+    }
+
+    function renderSide90Slot(sl, hasQuery, isPlacing) {
+      const bottle = getBottleInSlot(sl.id);
+      if (!bottle) {
         return `
-          <div class="bg-cellar-800/85 border border-gold-400/15 rounded-2xl p-3.5 space-y-2.5">
-            <div class="flex items-start justify-between gap-2">
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <h3 class="text-sm font-bold text-white leading-snug">${escapeHtml(w.name)}</h3>
-                  ${w.vintage ? `<span class="text-xs font-bold text-gold-300">${escapeHtml(w.vintage)}</span>` : ''}
-                  ${w.size === '1.5L' ? `<span class="px-1.5 py-0.5 rounded-md bg-purple-500/20 text-purple-300 text-[10px] font-semibold">מגנום 1.5L</span>` : ''}
-                </div>
-                <p class="text-xs text-stone-400 mt-0.5">${escapeHtml(w.winery)}${w.region ? ' • ' + escapeHtml(w.region) : ''}</p>
-              </div>
-              <div class="flex flex-col items-end shrink-0 gap-1">
-                <span class="px-2 py-0.5 rounded-lg border text-[10px] font-bold ${st.badgeClass}">${st.label}</span>
-                <span class="text-[10px] text-stone-500">${w.drinkFrom}–${w.drinkTo} (${st.modeLabel})</span>
-              </div>
-            </div>
-            ${w.notes ? `<p class="text-[11px] text-stone-300/90 bg-cellar-950/60 rounded-xl px-2.5 py-1.5">${escapeHtml(w.notes)}</p>` : ''}
-            <div class="grid grid-cols-3 gap-2 pt-0.5">
-              <button onclick="openAssignSlotPicker('${w.id}')" class="py-2 rounded-xl bg-gold-500/20 border border-gold-400/35 text-gold-300 text-xs font-bold active:scale-95 transition">
-                שבץ במקרר
-              </button>
-              <button onclick="openWineFormModal('${w.id}')" class="py-2 rounded-xl bg-cellar-900 border border-stone-700 text-stone-300 text-xs font-medium active:scale-95 transition">
-                עריכה
-              </button>
-              <button onclick="openDrinkModal('${w.id}')" class="py-2 rounded-xl bg-rose-900/40 border border-rose-500/35 text-rose-200 text-xs font-bold active:scale-95 transition">
-                שתיתי 🍷
-              </button>
-            </div>
-          </div>
+          <button onclick="onSlotTap('${sl.id}')" class="w-[54%] h-10 rounded-full border border-dashed border-gold/35 bg-gold/[0.04] px-3 flex items-center justify-between text-[11px] text-goldLight/75 transition ${isPlacing ? 'placement-target' : ''}">
+            <span class="font-semibold">90° לרוחב</span>
+            <span class="text-sm">+</span>
+          </button>
         `;
-      }).join('');
+      }
+      const meta = statusMeta(bottle.status);
+      const isMatch = matchesFridgeFilter(bottle);
+      const filterClass = hasQuery ? (isMatch ? 'match-glow' : 'match-dim') : '';
+
+      return `
+        <button onclick="onSlotTap('${sl.id}')" class="w-[62%] h-10 rounded-full bottle-circle ${meta.ring} ${filterClass} px-3 flex items-center justify-between gap-2 text-right">
+          <div class="truncate">
+            <span class="text-[11px] font-bold text-white">${bottle.name}</span>
+            <span class="text-[10px] text-white/60 mr-1">${bottle.vintage}</span>
+          </div>
+          <span class="text-[9px] px-1.5 py-0.5 rounded-full bg-white/10 text-goldLight shrink-0">90°</span>
+        </button>
+      `;
     }
 
-    function renderHistory() {
-      const listEl = document.getElementById('history-list');
-      if (state.history.length === 0) {
-        listEl.innerHTML = `
-          <div class="text-center py-12 bg-cellar-800/50 rounded-2xl border border-gold-400/10">
-            <div class="text-3xl mb-2">🍷</div>
-            <p class="text-sm text-stone-300 font-medium">עדיין אין יינות בהיסטוריה</p>
-            <p class="text-xs text-stone-500 mt-1">לחיצה על "שתיתי 🍷" תעביר לכאן את היין עם התאריך, החברה ורשמי הטעימה</p>
-          </div>
-        `;
-        return;
-      }
+    function renderBottomHorizontalSlot(sl, hasQuery, isPlacing) {
+      const bottle = getBottleInSlot(sl.id);
+      const isMagnum = sl.kind === 'magnum';
+      const widthClass = isMagnum ? 'w-full' : 'w-[78%]';
 
-      // Sort newest drunkDate first
-      const sorted = [...state.history].sort((a, b) => (b.drunkDate || '').localeCompare(a.drunkDate || ''));
-
-      listEl.innerHTML = sorted.map(h => {
-        const stars = h.rating > 0 ? '★'.repeat(h.rating) + '☆'.repeat(5 - h.rating) : 'ללא דירוג';
+      if (!bottle) {
         return `
-          <div class="bg-cellar-800/85 border border-gold-400/20 rounded-2xl p-3.5 space-y-2">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <h3 class="text-sm font-bold text-white">${escapeHtml(h.name)} <span class="text-gold-300">${escapeHtml(h.vintage)}</span></h3>
-                <p class="text-xs text-stone-400">${escapeHtml(h.winery)}${h.region ? ' • ' + escapeHtml(h.region) : ''}</p>
-              </div>
-              <button onclick="openEditHistoryModal('${h.id}')" class="px-2.5 py-1 rounded-xl bg-cellar-900 border border-gold-400/25 text-gold-300 text-[11px] font-semibold active:scale-95 transition shrink-0">
-                ✏️ עריכה
-              </button>
+          <button onclick="onSlotTap('${sl.id}')" class="${widthClass} h-12 rounded-2xl border border-dashed border-white/25 bg-black/30 px-3.5 flex items-center justify-between transition ${isPlacing ? 'placement-target' : 'hover:border-gold/50'}">
+            <div class="flex items-center gap-2">
+              <span class="text-sm">${isMagnum ? '🍾' : '🍷'}</span>
+              <span class="text-xs font-semibold text-white/60">${sl.hint}</span>
             </div>
-
-            <div class="flex flex-wrap items-center gap-2 text-[11px]">
-              <span class="px-2 py-0.5 rounded-lg bg-cellar-950/80 border border-gold-400/20 text-gold-300 font-medium">
-                📅 ${formatHebrewDate(h.drunkDate)}
-              </span>
-              <span class="px-2 py-0.5 rounded-lg bg-cellar-950/80 border border-amber-400/25 text-amber-300 font-semibold tracking-wider">
-                ${stars}
-              </span>
-            </div>
-
-            ${h.drunkWith ? `
-              <div class="text-xs text-stone-200 bg-cellar-900/80 border border-gold-400/15 rounded-xl px-3 py-2 flex items-start gap-2">
-                <span class="shrink-0">🥂</span>
-                <div><span class="text-gold-300 font-semibold">עם מי / אירוע: </span>${escapeHtml(h.drunkWith)}</div>
-              </div>
-            ` : ''}
-
-            ${h.tastingNotes ? `
-              <div class="text-xs text-stone-300 bg-cellar-950/60 rounded-xl px-3 py-2 leading-relaxed">
-                <span class="text-stone-400 font-semibold">רשמי טעימה: </span>${escapeHtml(h.tastingNotes)}
-              </div>
-            ` : ''}
-          </div>
+            <span class="text-xs text-goldLight/80 font-semibold">+ שבץ כאן</span>
+          </button>
         `;
-      }).join('');
-    }
-
-    // =========================================================================
-    // MODAL SYSTEM
-    // =========================================================================
-    function openModal(html) {
-      const backdrop = document.getElementById('modal-backdrop');
-      const content = document.getElementById('modal-content');
-      content.innerHTML = html;
-      backdrop.classList.remove('hidden');
-      backdrop.classList.add('flex');
-    }
-
-    function closeModal() {
-      const backdrop = document.getElementById('modal-backdrop');
-      backdrop.classList.add('hidden');
-      backdrop.classList.remove('flex');
-    }
-
-    document.getElementById('modal-backdrop').addEventListener('click', (e) => {
-      if (e.target.id === 'modal-backdrop') closeModal();
-    });
-
-    // =========================================================================
-    // SLOT MODAL (VIEW FILLED SLOT OR ASSIGN TO EMPTY SLOT)
-    // =========================================================================
-    function openSlotModal(slotKey) {
-      const wineId = state.slots[slotKey];
-      const slotLabel = formatSlotLabel(slotKey);
-
-      if (!wineId) {
-        const assignedIds = getAssignedWineIds();
-        const pending = state.wines.filter(w => !assignedIds.has(w.id));
-
-        const listHtml = pending.length === 0
-          ? `<p class="text-center text-xs text-stone-400 py-6">אין בקבוקים ממתינים לשיבוץ. תוכל להוסיף יין חדש ישירות.</p>`
-          : pending.map(w => {
-              const st = computeWineStatus(w);
-              return `
-                <button onclick="assignWineToSlot('${w.id}', '${slotKey}')" class="w-full text-right bg-cellar-800/90 hover:bg-cellar-700 border border-gold-400/15 rounded-2xl p-3 flex items-center justify-between gap-2 active:scale-[0.98] transition">
-                  <div class="min-w-0">
-                    <div class="text-xs font-bold text-white truncate">${escapeHtml(w.name)} ${escapeHtml(w.vintage)}</div>
-                    <div class="text-[11px] text-stone-400 truncate">${escapeHtml(w.winery)} • חלון ${w.drinkFrom}–${w.drinkTo}</div>
-                  </div>
-                  <span class="px-2 py-0.5 rounded-lg border text-[10px] font-bold shrink-0 ${st.badgeClass}">${st.label}</span>
-                </button>
-              `;
-            }).join('');
-
-        openModal(`
-          <div class="p-4 border-b border-gold-400/15 flex items-center justify-between">
-            <div>
-              <h3 class="text-sm font-bold text-gold-300">שיבוץ בקבוק ב${slotLabel}</h3>
-              <p class="text-[11px] text-stone-400">בחר בקבוק מרשימת הממתינים</p>
-            </div>
-            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-cellar-800 text-stone-300 text-sm">✕</button>
-          </div>
-          <div class="modal-scroll p-4 space-y-2">
-            ${listHtml}
-          </div>
-          <div class="p-3 border-t border-gold-400/15 bg-cellar-950/60">
-            <button onclick="openWineFormModal(null, '${slotKey}')" class="w-full py-2.5 rounded-xl bg-gold-500 text-cellar-950 font-bold text-xs">
-              + הוסף יין חדש ישירות לתא זה
-            </button>
-          </div>
-        `);
-        return;
       }
 
-      const wine = getWineById(wineId);
-      if (!wine) {
-        delete state.slots[slotKey];
-        saveState();
+      const meta = statusMeta(bottle.status);
+      const isMatch = matchesFridgeFilter(bottle);
+      const filterClass = hasQuery ? (isMatch ? 'match-glow' : 'match-dim') : '';
+
+      return `
+        <button onclick="onSlotTap('${sl.id}')" class="${widthClass} min-h-[48px] rounded-2xl bottle-circle ${meta.ring} ${filterClass} px-3.5 py-2 flex items-center justify-between gap-2 text-right">
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-white truncate">${bottle.winery} • ${bottle.name}</div>
+            <div class="text-[10px] text-white/65 flex items-center gap-2 mt-0.5">
+              <span class="font-bold text-goldLight">${bottle.vintage}</span>
+              <span>•</span>
+              <span>${bottle.size}</span>
+              ${bottle.parker ? `<span>• פרקר ${bottle.parker}</span>` : ''}
+            </div>
+          </div>
+          <span class="text-[10px] px-2 py-0.5 rounded-full border ${meta.bg} ${meta.text} shrink-0">${meta.label}</span>
+        </button>
+      `;
+    }
+
+    // =========================================================================
+    // 7. SLOT INTERACTION & MODALS
+    // =========================================================================
+    function onSlotTap(slotId) {
+      const existing = getBottleInSlot(slotId);
+
+      // If in placement/move mode:
+      if (state.placementBottleId) {
+        if (existing) {
+          showToast('משבצת זו תפוסה — בחר משבצת פנויה');
+          return;
+        }
+        const bottle = state.bottles.find(b => b.id === state.placementBottleId);
+        if (bottle) {
+          bottle.slotId = slotId;
+          saveState();
+          const slotInfo = SLOT_MAP[slotId];
+          showToast(`שובץ בהצלחה ב-${slotInfo ? slotInfo.label : slotId}`);
+        }
+        cancelPlacementMode();
         renderAll();
         return;
       }
 
-      const st = computeWineStatus(wine);
-      openModal(`
-        <div class="p-4 border-b border-gold-400/15 flex items-center justify-between">
-          <div>
-            <span class="text-[11px] text-gold-400 font-semibold">${slotLabel}</span>
-            <h3 class="text-base font-bold text-white mt-0.5">${escapeHtml(wine.name)} ${escapeHtml(wine.vintage)}</h3>
-          </div>
-          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-cellar-800 text-stone-300 text-sm">✕</button>
-        </div>
-        <div class="modal-scroll p-4 space-y-3">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-1 rounded-xl border text-xs font-bold ${st.badgeClass}">${st.label}</span>
-            <span class="px-2.5 py-1 rounded-xl bg-cellar-800 border border-gold-400/15 text-xs text-stone-300">חלון: ${wine.drinkFrom}–${wine.drinkTo}</span>
-            <span class="px-2 py-1 rounded-xl bg-cellar-950 text-[11px] text-stone-400 border border-stone-800">מצב: ${st.modeLabel}</span>
-          </div>
-          <div class="bg-cellar-950/60 rounded-2xl p-3 space-y-1 text-xs text-stone-300">
-            <div><span class="text-stone-500">יקב:</span> ${escapeHtml(wine.winery || '—')}</div>
-            <div><span class="text-stone-500">אזור:</span> ${escapeHtml(wine.region || '—')}</div>
-            <div><span class="text-stone-500">סוג וגודל:</span> ${escapeHtml(wine.type)} • ${escapeHtml(wine.size)}</div>
-            ${wine.notes ? `<div class="pt-1 text-gold-200/90"><span class="text-stone-500">הערות:</span> ${escapeHtml(wine.notes)}</div>` : ''}
-          </div>
-          <div class="grid grid-cols-2 gap-2 pt-1">
-            <button onclick="openDrinkModal('${wine.id}')" class="col-span-2 py-3 rounded-xl bg-gradient-to-r from-rose-700 to-rose-800 border border-rose-400/40 text-white font-bold text-sm active:scale-95 transition">
-              שתיתי 🍷 (העבר להיסטוריה)
-            </button>
-            <button onclick="openWineFormModal('${wine.id}')" class="py-2.5 rounded-xl bg-cellar-800 border border-gold-400/25 text-gold-300 text-xs font-bold active:scale-95 transition">
-              ✏️ עריכת יין
-            </button>
-            <button onclick="removeFromFridge('${slotKey}')" class="py-2.5 rounded-xl bg-cellar-800 border border-stone-700 text-stone-300 text-xs font-semibold active:scale-95 transition">
-              החזר לממתינים
-            </button>
-          </div>
-        </div>
-      `);
+      if (existing) {
+        openBottleDetailsModal(existing.id);
+      } else {
+        openEmptySlotModal(slotId);
+      }
     }
 
-    function assignWineToSlot(wineId, slotKey) {
-      // Remove from previous slot if any
-      const prev = getSlotKeyForWine(wineId);
-      if (prev) delete state.slots[prev];
-      state.slots[slotKey] = wineId;
+    function openModal(html) {
+      document.getElementById('modalContent').innerHTML = html;
+      document.getElementById('modalBackdrop').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.add('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    }
+
+    // Empty Slot Bottom Sheet (2 Tabs: Pick from Unassigned OR Add New)
+    function openEmptySlotModal(slotId, initialSubTab = 'pick') {
+      const slotInfo = SLOT_MAP[slotId];
+      const unassigned = state.bottles.filter(b => !b.drunkAt && !b.slotId);
+
+      // Group unassigned by wine signature for clean picking
+      const groups = groupBottles(unassigned);
+
+      let pickHtml = '';
+      if (groups.length === 0) {
+        pickHtml = `<div class="text-center py-8 text-xs text-white/50">אין בקבוקים ממתינים לשיבוץ. עבור ללשונית "הוסף יין חדש".</div>`;
+      } else {
+        pickHtml = `<div class="space-y-2 max-h-[46vh] overflow-y-auto pr-0.5">`;
+        groups.forEach(g => {
+          const b = g.sample;
+          const meta = statusMeta(b.status);
+          pickHtml += `
+            <button onclick="assignBottleToSlot('${b.id}', '${slotId}')" class="w-full text-right bg-card hover:bg-white/5 border border-white/10 rounded-xl p-3 flex items-center justify-between gap-2 active:scale-[0.98] transition">
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-white truncate">${b.winery} — ${b.name}</div>
+                <div class="text-[11px] text-white/60 mt-0.5 flex items-center gap-1.5">
+                  <span class="text-goldLight font-semibold">${b.vintage}</span>
+                  <span>• ${b.size}</span>
+                  <span class="inline-block w-2 h-2 rounded-full ${meta.dot}"></span>
+                  <span>${meta.label}</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                ${g.count > 1 ? `<span class="px-2 py-0.5 rounded-full bg-burgundy/60 border border-gold/30 text-[11px] font-bold text-goldLight">×${g.count}</span>` : ''}
+                <span class="text-xs font-bold text-goldLight">שבץ ←</span>
+              </div>
+            </button>
+          `;
+        });
+        pickHtml += `</div>`;
+      }
+
+      const html = `
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h3 class="text-base font-bold text-white">${slotInfo ? slotInfo.label : 'שיבוץ בקבוק'}</h3>
+            <p class="text-[11px] text-white/55">בחר בקבוק מהרשימה או הוסף יין חדש</p>
+          </div>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white/10 text-white/70 flex items-center justify-center">✕</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-black/40 border border-white/10 mb-3">
+          <button id="subTabPick" onclick="toggleEmptySlotSubTab('pick')" class="py-2 rounded-lg text-xs font-bold ${initialSubTab === 'pick' ? 'bg-burgundy text-white' : 'text-white/60'}">
+            ממתינים לשיבוץ (${unassigned.length})
+          </button>
+          <button id="subTabNew" onclick="toggleEmptySlotSubTab('new')" class="py-2 rounded-lg text-xs font-bold ${initialSubTab === 'new' ? 'bg-burgundy text-white' : 'text-white/60'}">
+            + הוסף יין חדש
+          </button>
+        </div>
+
+        <div id="emptySlotPickPane" class="${initialSubTab === 'pick' ? '' : 'hidden'}">
+          ${pickHtml}
+        </div>
+        <div id="emptySlotNewPane" class="${initialSubTab === 'new' ? '' : 'hidden'}">
+          ${buildBottleFormHTML(null, slotId)}
+        </div>
+      `;
+      openModal(html);
+    }
+
+    function toggleEmptySlotSubTab(tab) {
+      document.getElementById('emptySlotPickPane').classList.toggle('hidden', tab !== 'pick');
+      document.getElementById('emptySlotNewPane').classList.toggle('hidden', tab !== 'new');
+      document.getElementById('subTabPick').className = `py-2 rounded-lg text-xs font-bold ${tab === 'pick' ? 'bg-burgundy text-white' : 'text-white/60'}`;
+      document.getElementById('subTabNew').className = `py-2 rounded-lg text-xs font-bold ${tab === 'new' ? 'bg-burgundy text-white' : 'text-white/60'}`;
+    }
+
+    function assignBottleToSlot(bottleId, slotId) {
+      const b = state.bottles.find(x => x.id === bottleId);
+      if (!b) return;
+      b.slotId = slotId;
       saveState();
       closeModal();
       renderAll();
-      showToast('הבקבוק שובץ במקרר בהצלחה');
+      showToast(`${b.name} ${b.vintage} שובץ במקרר`);
     }
 
-    function removeFromFridge(slotKey) {
-      delete state.slots[slotKey];
+    // Occupied Slot -> Bottle Details Modal
+    function openBottleDetailsModal(bottleId) {
+      const b = state.bottles.find(x => x.id === bottleId);
+      if (!b) return;
+      const meta = statusMeta(b.status);
+      const slotInfo = b.slotId ? SLOT_MAP[b.slotId] : null;
+
+      const html = `
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${meta.bg} ${meta.text} mb-1.5">
+              <span class="w-2 h-2 rounded-full ${meta.dot}"></span>${meta.label}
+            </span>
+            <h3 class="text-lg font-extrabold text-white leading-snug">${b.winery}</h3>
+            <p class="text-sm text-goldLight font-semibold">${b.name} • ${b.vintage}</p>
+          </div>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white/10 text-white/70 flex items-center justify-center shrink-0">✕</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 text-xs mb-4">
+          <div class="bg-card border border-white/10 rounded-xl p-2.5">
+            <div class="text-white/50 text-[10px]">מיקום</div>
+            <div class="font-bold text-white mt-0.5">${slotInfo ? slotInfo.label : 'ממתין לשיבוץ'}</div>
+          </div>
+          <div class="bg-card border border-white/10 rounded-xl p-2.5">
+            <div class="text-white/50 text-[10px]">מדינה / אזור</div>
+            <div class="font-bold text-white mt-0.5">${b.region || '—'}</div>
+          </div>
+          <div class="bg-card border border-white/10 rounded-xl p-2.5">
+            <div class="text-white/50 text-[10px]">גודל בקבוק</div>
+            <div class="font-bold text-white mt-0.5">${b.size}</div>
+          </div>
+          <div class="bg-card border border-white/10 rounded-xl p-2.5">
+            <div class="text-white/50 text-[10px]">שווי מוערך</div>
+            <div class="font-bold text-goldLight mt-0.5">${formatNIS(b.value)}</div>
+          </div>
+          <div class="bg-card border border-white/10 rounded-xl p-2.5">
+            <div class="text-white/50 text-[10px]">ציון פרקר</div>
+            <div class="font-bold text-white mt-0.5">${b.parker || '—'}</div>
+          </div>
+          <div class="bg-card border border-white/10 rounded-xl p-2.5">
+            <div class="text-white/50 text-[10px]">חלון שתייה</div>
+            <div class="font-bold text-white mt-0.5">${b.window || '—'}</div>
+          </div>
+        </div>
+
+        ${b.notes ? `<div class="bg-card/70 border border-white/10 rounded-xl p-3 text-xs text-white/80 mb-4"><span class="text-white/50 block text-[10px] mb-0.5">הערות:</span>${b.notes}</div>` : ''}
+
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="openEditBottleModal('${b.id}')" class="py-2.5 rounded-xl bg-white/10 border border-white/15 text-xs font-bold text-white active:scale-95">
+            ✏️ ערוך פרטים
+          </button>
+          <button onclick="startPlacementMode('${b.id}', '${b.slotId ? 'move' : 'place'}')" class="py-2.5 rounded-xl bg-gold/20 border border-gold/40 text-xs font-bold text-goldLight active:scale-95">
+            ${b.slotId ? '↔️ העבר מיקום' : '📍 שבץ במקרר'}
+          </button>
+          ${b.slotId ? `
+            <button onclick="unassignBottle('${b.id}')" class="py-2.5 rounded-xl bg-card border border-white/15 text-xs font-bold text-white/80 active:scale-95">
+              📦 החזר לממתינים
+            </button>
+          ` : `
+            <button onclick="deleteBottle('${b.id}')" class="py-2.5 rounded-xl bg-red-950/50 border border-red-500/30 text-xs font-bold text-red-300 active:scale-95">
+              🗑️ מחק בקבוק
+            </button>
+          `}
+          <button onclick="openDrinkBottleModal('${b.id}')" class="py-2.5 rounded-xl bg-gradient-to-l from-burgundy to-burgundyLight border border-gold/40 text-xs font-bold text-white active:scale-95">
+            🍷 שתיתי!
+          </button>
+        </div>
+      `;
+      openModal(html);
+    }
+
+    function unassignBottle(bottleId) {
+      const b = state.bottles.find(x => x.id === bottleId);
+      if (!b) return;
+      b.slotId = null;
       saveState();
       closeModal();
       renderAll();
       showToast('הבקבוק הוחזר לרשימת הממתינים');
     }
 
-    function openAssignSlotPicker(wineId) {
-      const wine = getWineById(wineId);
-      if (!wine) return;
+    function deleteBottle(bottleId) {
+      state.bottles = state.bottles.filter(x => x.id !== bottleId);
+      saveState();
+      closeModal();
+      renderAll();
+      showToast('הבקבוק נמחק מהמלאי');
+    }
 
-      const emptySlots = [];
-      SHELF_CONFIG.forEach(s => {
-        for (let i = 1; i <= s.slots; i++) {
-          const key = `${s.id}-${i}`;
-          if (!state.slots[key]) {
-            emptySlots.push({ key, label: formatSlotLabel(key) });
-          }
-        }
-      });
+    // Drink Bottle Sub-Modal (Rating + Tasting Note)
+    function openDrinkBottleModal(bottleId) {
+      const b = state.bottles.find(x => x.id === bottleId);
+      if (!b) return;
+      window._tempRating = 5;
 
-      const slotsHtml = emptySlots.length === 0
-        ? `<p class="text-center text-xs text-rose-300 py-6">המקרר מלא לגמרי!</p>`
-        : emptySlots.map(s => `
-            <button onclick="assignWineToSlot('${wineId}', '${s.key}')" class="w-full text-right bg-cellar-800 border border-gold-400/20 rounded-xl px-3.5 py-2.5 text-xs text-stone-200 font-medium flex items-center justify-between active:scale-[0.98] transition">
-              <span>${s.label}</span>
-              <span class="text-gold-400 font-bold">שבץ כאן ←</span>
-            </button>
-          `).join('');
+      const html = `
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base font-bold text-white">לחיים! 🍷 סימון כנשתה</h3>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white/10 text-white/70 flex items-center justify-center">✕</button>
+        </div>
+        <p class="text-xs text-goldLight font-semibold mb-4">${b.winery} — ${b.name} (${b.vintage})</p>
 
-      openModal(`
-        <div class="p-4 border-b border-gold-400/15 flex items-center justify-between">
+        <div class="space-y-3">
           <div>
-            <h3 class="text-sm font-bold text-gold-300">בחר מיקום במקרר</h3>
-            <p class="text-[11px] text-stone-400">${escapeHtml(wine.name)} ${escapeHtml(wine.vintage)}</p>
+            <label class="block text-xs text-white/70 mb-1.5">דירוג חוויה (1–5 כוכבים)</label>
+            <div class="flex items-center justify-center gap-2 py-2 bg-card rounded-xl border border-white/10" id="starPicker">
+              ${[1,2,3,4,5].map(n => `
+                <button type="button" onclick="setDrinkRating(${n})" data-star="${n}" class="text-2xl transition active:scale-110 text-goldLight">★</button>
+              `).join('')}
+            </div>
           </div>
-          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-cellar-800 text-stone-300 text-sm">✕</button>
+
+          <div>
+            <label class="block text-xs text-white/70 mb-1">הערת טעימה (אופציונלי)</label>
+            <textarea id="drinkTastingNote" rows="3" placeholder="איך היה היין? כמה זמן חדרור? עם מה הוגש?" class="w-full bg-card border border-white/15 rounded-xl p-3 text-xs text-white placeholder-white/40 focus:outline-none focus:border-gold/60"></textarea>
+          </div>
+
+          <button onclick="confirmDrinkBottle('${b.id}')" class="w-full py-3 rounded-xl bg-gradient-to-l from-burgundy to-burgundyLight border border-gold/40 text-sm font-bold text-white active:scale-95">
+            שמור בהיסטוריית השתייה ופנה משבצת
+          </button>
         </div>
-        <div class="modal-scroll p-4 space-y-2">
-          ${slotsHtml}
-        </div>
-      `);
+      `;
+      openModal(html);
+    }
+
+    function setDrinkRating(n) {
+      window._tempRating = n;
+      document.querySelectorAll('#starPicker button').forEach(btn => {
+        const s = Number(btn.dataset.star);
+        btn.classList.toggle('text-goldLight', s <= n);
+        btn.classList.toggle('text-white/20', s > n);
+      });
+    }
+
+    function confirmDrinkBottle(bottleId) {
+      const b = state.bottles.find(x => x.id === bottleId);
+      if (!b) return;
+      b.slotId = null;
+      b.drunkAt = new Date().toISOString();
+      b.rating = window._tempRating || 5;
+      b.tastingNote = document.getElementById('drinkTastingNote').value.trim();
+      saveState();
+      closeModal();
+      renderAll();
+      showToast('לחיים! הבקבוק הועבר להיסטוריית השתייה 🍷');
     }
 
     // =========================================================================
-    // ADD / EDIT WINE MODAL (WITH AUTO VS MANUAL STATUS TOGGLE)
+    // 8. ADD / EDIT BOTTLE FORM
     // =========================================================================
-    function openWineFormModal(wineId = null, targetSlotKey = null) {
-      const wine = wineId ? getWineById(wineId) : null;
-      const isEdit = !!wine;
-      const statusMode = wine ? wine.statusMode : 'auto';
-      const manualStatus = wine ? wine.manualStatus : 'ready';
+    function buildBottleFormHTML(bottle, targetSlotId) {
+      const isEdit = Boolean(bottle);
+      const v = bottle || {
+        winery: '', name: '', vintage: 2020, region: 'ישראל',
+        size: (targetSlotId && SLOT_MAP[targetSlotId]?.kind === 'magnum') ? '1.5L' : '750ml',
+        parker: '', window: '', status: 'ready', value: 250, notes: ''
+      };
 
-      openModal(`
-        <div class="p-4 border-b border-gold-400/15 flex items-center justify-between">
-          <h3 class="text-base font-bold text-gold-300">${isEdit ? 'עריכת פרטי יין' : 'הוספת יין חדש'}</h3>
-          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-cellar-800 text-stone-300 text-sm">✕</button>
-        </div>
-        <form onsubmit="saveWineForm(event, '${wineId || ''}', '${targetSlotKey || ''}')" class="modal-scroll p-4 space-y-3">
-          <div>
-            <label class="block text-xs text-stone-400 mb-1">שם היין *</label>
-            <input id="wf-name" required value="${escapeHtml(wine?.name || '')}" placeholder="למשל: Castel Grand Vin" class="w-full bg-cellar-950 border border-gold-400/20 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" />
-          </div>
+      return `
+        <form onsubmit="submitBottleForm(event, '${isEdit ? bottle.id : ''}', '${targetSlotId || ''}')" class="space-y-3 text-xs">
           <div class="grid grid-cols-2 gap-2.5">
             <div>
-              <label class="block text-xs text-stone-400 mb-1">יקב</label>
-              <input id="wf-winery" value="${escapeHtml(wine?.winery || '')}" placeholder="למשל: יקב קסטל" class="w-full bg-cellar-950 border border-gold-400/20 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" />
+              <label class="block text-white/65 mb-1">שם היקב *</label>
+              <input id="fWinery" required value="${escapeHtml(v.winery)}" placeholder="למשל: יקב קסטל" class="w-full bg-card border border-white/15 rounded-xl p-2.5 text-white focus:outline-none focus:border-gold/60" />
             </div>
             <div>
-              <label class="block text-xs text-stone-400 mb-1">בציר (שנה)</label>
-              <input id="wf-vintage" type="number" min="1950" max="2035" value="${escapeHtml(wine?.vintage || '')}" placeholder="2020" class="w-full bg-cellar-950 border border-gold-400/20 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" />
+              <label class="block text-white/65 mb-1">שם היין *</label>
+              <input id="fName" required value="${escapeHtml(v.name)}" placeholder="למשל: גרנד וין" class="w-full bg-card border border-white/15 rounded-xl p-2.5 text-white focus:outline-none focus:border-gold/60" />
             </div>
           </div>
+
           <div class="grid grid-cols-3 gap-2">
             <div>
-              <label class="block text-xs text-stone-400 mb-1">אזור</label>
-              <input id="wf-region" value="${escapeHtml(wine?.region || '')}" placeholder="הרי יהודה" class="w-full bg-cellar-950 border border-gold-400/20 rounded-xl px-2.5 py-2.5 text-xs text-white focus:outline-none focus:border-gold-400" />
+              <label class="block text-white/65 mb-1">בציר *</label>
+              <input id="fVintage" type="number" required min="1950" max="2035" value="${v.vintage}" class="w-full bg-card border border-white/15 rounded-xl p-2.5 text-white focus:outline-none focus:border-gold/60" />
             </div>
             <div>
-              <label class="block text-xs text-stone-400 mb-1">סוג</label>
-              <select id="wf-type" class="w-full bg-cellar-950 border border-gold-400/20 rounded-xl px-2 py-2.5 text-xs text-white focus:outline-none focus:border-gold-400">
-                <option value="אדום" ${wine?.type === 'אדום' ? 'selected' : ''}>אדום</option>
-                <option value="לבן" ${wine?.type === 'לבן' ? 'selected' : ''}>לבן</option>
-                <option value="רוזה" ${wine?.type === 'רוזה' ? 'selected' : ''}>רוזה</option>
-                <option value="מבעבע" ${wine?.type === 'מבעבע' ? 'selected' : ''}>מבעבע</option>
-                <option value="קינוח" ${wine?.type === 'קינוח' ? 'selected' : ''}>קינוח</option>
+              <label class="block text-white/65 mb-1">גודל</label>
+              <select id="fSize" class="w-full bg-card border border-white/15 rounded-xl p-2.5 text-white focus:outline-none focus:border-gold/60">
+                <option value="750ml" ${v.size === '750ml' ? 'selected' : ''}>750ml רגיל</option>
+                <option value="1.5L" ${v.size === '1.5L' ? 'selected' : ''}>1.5L מגנום</option>
               </select>
             </div>
             <div>
-              <label class="block text-xs text-stone-400 mb-1">גודל</label>
-              <select id="wf-size" class="w-full bg-cellar-950 border border-gold-400/20 rounded-xl px-2 py-2.5 text-xs text-white focus:outline-none focus:border-gold-400">
-                <option value="750ml" ${wine?.size !== '1.5L' ? 'selected' : ''}>750ml</option>
-                <option value="1.5L" ${wine?.size === '1.5L' ? 'selected' : ''}>מגנום 1.5L</option>
-              </select>
+              <label class="block text-white/65 mb-1">שווי (₪)</label>
+              <input id="fValue" type="number" min="0" value="${v.value}" class="w-full bg-card border border-white/15 rounded-xl p-2.5 text-white focus:outline-none focus:border-gold/60" />
             </div>
           </div>
 
-          <!-- Drinking Window -->
           <div class="grid grid-cols-2 gap-2.5">
             <div>
-              <label class="block text-xs text-stone-400 mb-1">חלון שתייה — משנה</label>
-              <input id="wf-from" type="number" min="2000" max="2100" required value="${wine?.drinkFrom || CURRENT_YEAR}" oninput="updateStatusPreview()" class="w-full bg-cellar-950 border border-gold-400/20 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" />
+              <label class="block text-white/65 mb-1">מדינה / אזור</label>
+              <input id="fRegion" value="${escapeHtml(v.region)}" placeholder="צרפת - בורדו / ישראל" class="w-full bg-card border border-white/15 rounded-xl p-2.5 text-white focus:outline-none focus:border-gold/60" />
             </div>
             <div>
-              <label class="block text-xs text-stone-400 mb-1">עד שנה</label>
-              <input id="wf-to" type="number" min="2000" max="2100" required value="${wine?.drinkTo || (CURRENT_YEAR + 8)}" oninput="updateStatusPreview()" class="w-full bg-cellar-950 border border-gold-400/20 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" />
-            </div>
-          </div>
-
-          <!-- Status Mode Toggle (Auto vs Manual) -->
-          <div class="bg-cellar-950/75 border border-gold-400/20 rounded-2xl p-3 space-y-2.5">
-            <label class="block text-xs font-bold text-gold-300">קביעת צבע וסטטוס שתייה</label>
-            <div class="space-y-2">
-              <label class="flex items-center gap-2 text-xs text-stone-200 cursor-pointer">
-                <input type="radio" name="wf-mode" value="auto" ${statusMode === 'auto' ? 'checked' : ''} onchange="toggleManualStatusBox()" class="accent-amber-400" />
-                <span>חישוב אוטומטי לפי חלון השתייה (מומלץ)</span>
-              </label>
-              <label class="flex items-center gap-2 text-xs text-stone-200 cursor-pointer">
-                <input type="radio" name="wf-mode" value="manual" ${statusMode === 'manual' ? 'checked' : ''} onchange="toggleManualStatusBox()" class="accent-amber-400" />
-                <span>קביעה ידנית (עקיפת חלון השתייה)</span>
-              </label>
-            </div>
-
-            <div id="wf-manual-box" class="${statusMode === 'manual' ? '' : 'hidden'} pt-1">
-              <select id="wf-manual-status" onchange="updateStatusPreview()" class="w-full bg-cellar-900 border border-gold-400/30 rounded-xl px-3 py-2 text-xs text-white">
-                <option value="ready" ${manualStatus === 'ready' ? 'selected' : ''}>🟢 מוכן לשתייה</option>
-                <option value="soon" ${manualStatus === 'soon' ? 'selected' : ''}>🟠 בקרוב לשתייה</option>
-                <option value="past" ${manualStatus === 'past' ? 'selected' : ''}>🟠 מעבר לשיא</option>
-                <option value="hold" ${manualStatus === 'hold' ? 'selected' : ''}>🔴 לשמור (מוקדם מדי)</option>
+              <label class="block text-white/65 mb-1">סטטוס שתייה</label>
+              <select id="fStatus" class="w-full bg-card border border-white/15 rounded-xl p-2.5 text-white focus:outline-none focus:border-gold/60">
+                <option value="ready" ${v.status === 'ready' ? 'selected' : ''}>🟢 מוכן לשתייה</option>
+                <option value="soon" ${v.status === 'soon' ? 'selected' : ''}>🟡 מתקרב לשיא</option>
+                <option value="hold" ${v.status === 'hold' ? 'selected' : ''}>🔴 לשמור ליישון</option>
               </select>
             </div>
-
-            <div id="wf-status-preview" class="text-[11px] pt-1 text-stone-300"></div>
           </div>
 
-          <div>
-            <label class="block text-xs text-stone-400 mb-1">הערות</label>
-            <textarea id="wf-notes" rows="2" placeholder="הערות חופשיות, מבקרים, המלצת הגשה..." class="w-full bg-cellar-950 border border-gold-400/20 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-gold-400">${escapeHtml(wine?.notes || '')}</textarea>
-          </div>
-
-          <div class="flex gap-2 pt-1">
-            <button type="submit" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 text-cellar-950 font-bold text-sm active:scale-95 transition">
-              ${isEdit ? 'שמור שינויים' : 'הוסף יין'}
-            </button>
-            ${isEdit ? `
-              <button type="button" onclick="deleteWineConfirm('${wine.id}')" class="px-4 py-3 rounded-xl bg-rose-950/70 border border-rose-500/40 text-rose-300 text-xs font-bold active:scale-95 transition">
-                מחק
-              </button>
-            ` : ''}
-          </div>
-        </form>
-      `);
-      updateStatusPreview();
-    }
-
-    function toggleManualStatusBox() {
-      const mode = document.querySelector('input[name="wf-mode"]:checked')?.value || 'auto';
-      document.getElementById('wf-manual-box').classList.toggle('hidden', mode !== 'manual');
-      updateStatusPreview();
-    }
-
-    function updateStatusPreview() {
-      const mode = document.querySelector('input[name="wf-mode"]:checked')?.value || 'auto';
-      const from = Number(document.getElementById('wf-from')?.value) || CURRENT_YEAR;
-      const to = Number(document.getElementById('wf-to')?.value) || CURRENT_YEAR;
-      const manualStatus = document.getElementById('wf-manual-status')?.value || 'ready';
-      const st = computeWineStatus({ statusMode: mode, manualStatus, drinkFrom: from, drinkTo: to });
-      const el = document.getElementById('wf-status-preview');
-      if (el) {
-        el.innerHTML = `תצוגה לשנת ${CURRENT_YEAR}: <span class="px-2 py-0.5 rounded-lg border font-bold ${st.badgeClass}">${st.label} (${st.modeLabel})</span>`;
-      }
-    }
-
-    function saveWineForm(e, wineId, targetSlotKey) {
-      e.preventDefault();
-      const mode = document.querySelector('input[name="wf-mode"]:checked')?.value || 'auto';
-      const data = {
-        name: document.getElementById('wf-name').value.trim(),
-        winery: document.getElementById('wf-winery').value.trim(),
-        vintage: document.getElementById('wf-vintage').value ? Number(document.getElementById('wf-vintage').value) : '',
-        region: document.getElementById('wf-region').value.trim(),
-        type: document.getElementById('wf-type').value,
-        size: document.getElementById('wf-size').value,
-        drinkFrom: Number(document.getElementById('wf-from').value) || CURRENT_YEAR,
-        drinkTo: Number(document.getElementById('wf-to').value) || (CURRENT_YEAR + 5),
-        statusMode: mode,
-        manualStatus: document.getElementById('wf-manual-status').value,
-        notes: document.getElementById('wf-notes').value.trim()
-      };
-
-      if (wineId) {
-        const idx = state.wines.findIndex(w => w.id === wineId);
-        if (idx !== -1) {
-          state.wines[idx] = { ...state.wines[idx], ...data };
-        }
-        showToast('פרטי היין עודכנו');
-      } else {
-        const newWine = normalizeWine(data);
-        state.wines.unshift(newWine);
-        if (targetSlotKey) {
-          state.slots[targetSlotKey] = newWine.id;
-        }
-        showToast(targetSlotKey ? 'היין נוסף ושובץ במקרר' : 'היין נוסף לרשימת הממתינים');
-      }
-
-      saveState();
-      closeModal();
-      renderAll();
-    }
-
-    function deleteWineConfirm(wineId) {
-      const wine = getWineById(wineId);
-      if (!wine) return;
-      openModal(`
-        <div class="p-5 space-y-4 text-center">
-          <div class="text-3xl">🗑️</div>
-          <h3 class="text-base font-bold text-white">מחיקת בקבוק</h3>
-          <p class="text-xs text-stone-300">האם למחוק את <strong>${escapeHtml(wine.name)} ${escapeHtml(wine.vintage)}</strong> מהרשימה?</p>
-          <div class="grid grid-cols-2 gap-2.5 pt-2">
-            <button onclick="closeModal()" class="py-2.5 rounded-xl bg-cellar-800 text-stone-300 text-xs font-bold">ביטול</button>
-            <button onclick="deleteWine('${wineId}')" class="py-2.5 rounded-xl bg-rose-700 text-white text-xs font-bold">מחק לצמיתות</button>
-          </div>
-        </div>
-      `);
-    }
-
-    function deleteWine(wineId) {
-      const slotKey = getSlotKeyForWine(wineId);
-      if (slotKey) delete state.slots[slotKey];
-      state.wines = state.wines.filter(w => w.id !== wineId);
-      saveState();
-      closeModal();
-      renderAll();
-      showToast('הבקבוק נמחק');
-    }
-
-    // =========================================================================
-    // DRINK MODAL ("שתיתי 🍷") — MANUAL DATE + COMPANIONS/OCCASION + RATING + NOTES
-    // =========================================================================
-    let selectedRating = 4;
-
-    function openDrinkModal(wineId) {
-      const wine = getWineById(wineId);
-      if (!wine) return;
-      selectedRating = 4;
-
-      openModal(`
-        <div class="p-4 border-b border-gold-400/15 flex items-center justify-between">
-          <div>
-            <span class="text-[11px] text-rose-300 font-semibold">תיעוד פתיחת בקבוק 🍷</span>
-            <h3 class="text-base font-bold text-white">${escapeHtml(wine.name)} ${escapeHtml(wine.vintage)}</h3>
-          </div>
-          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-cellar-800 text-stone-300 text-sm">✕</button>
-        </div>
-        <form onsubmit="confirmDrinkWine(event, '${wineId}')" class="modal-scroll p-4 space-y-3.5">
-          <div>
-            <label class="block text-xs text-stone-300 font-medium mb-1">תאריך שתייה 📅</label>
-            <input id="dk-date" type="date" required value="${getTodayISO()}" class="w-full bg-cellar-950 border border-gold-400/25 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" />
-          </div>
-
-          <div>
-            <label class="block text-xs text-stone-300 font-medium mb-1">עם מי שתיתי / אירוע 🥂</label>
-            <input id="dk-with" type="text" placeholder="למשל: ארוחת שישי עם דני ורונית" class="w-full bg-cellar-950 border border-gold-400/25 rounded-xl px-3 py-2.5 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-gold-400" />
-          </div>
-
-          <div>
-            <label class="block text-xs text-stone-300 font-medium mb-1.5">דירוג</label>
-            <div id="dk-stars" class="flex items-center justify-center gap-2 py-1">
-              ${renderStarButtons(selectedRating)}
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-white/65 mb-1">חלון שתייה</label>
+              <input id="fWindow" value="${escapeHtml(v.window)}" placeholder="למשל: 2026–2038" class="w-full bg-card border border-white/15 rounded-xl p-2.5 text-white focus:outline-none focus:border-gold/60" />
+            </div>
+            <div>
+              <label class="block text-white/65 mb-1">ציון פרקר / מבקר</label>
+              <input id="fParker" value="${escapeHtml(v.parker)}" placeholder="למשל: 96" class="w-full bg-card border border-white/15 rounded-xl p-2.5 text-white focus:outline-none focus:border-gold/60" />
             </div>
           </div>
 
+          ${!isEdit && !targetSlotId ? `
+            <div>
+              <label class="block text-white/65 mb-1">כמות בקבוקים להוספה (1–12)</label>
+              <input id="fQty" type="number" min="1" max="12" value="1" class="w-full bg-card border border-white/15 rounded-xl p-2.5 text-white focus:outline-none focus:border-gold/60" />
+            </div>
+          ` : ''}
+
           <div>
-            <label class="block text-xs text-stone-300 font-medium mb-1">הערת טעימה חופשית</label>
-            <textarea id="dk-notes" rows="3" placeholder="מה חשבת על היין? כמה זמן בדקנטר? איך התפתח?" class="w-full bg-cellar-950 border border-gold-400/25 rounded-xl px-3 py-2 text-xs text-white placeholder-stone-500 focus:outline-none focus:border-gold-400"></textarea>
+            <label class="block text-white/65 mb-1">הערות אישיות</label>
+            <input id="fNotes" value="${escapeHtml(v.notes)}" placeholder="איפה נקנה, מחיר קנייה, אירוע מיוחד..." class="w-full bg-card border border-white/15 rounded-xl p-2.5 text-white focus:outline-none focus:border-gold/60" />
           </div>
 
-          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-rose-700 to-rose-800 border border-rose-400/40 text-white font-bold text-sm shadow-lg active:scale-95 transition">
-            אשר והעבר להיסטוריה 🍷
+          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-l from-burgundy to-burgundyLight border border-gold/40 text-sm font-bold text-white shadow-lg active:scale-95">
+            ${isEdit ? 'שמור שינויים' : (targetSlotId ? 'הוסף ושבץ במשבצת' : 'הוסף לרשימת הממתינים')}
           </button>
         </form>
-      `);
+      `;
     }
 
-    function renderStarButtons(rating) {
-      return [1, 2, 3, 4, 5].map(n => `
-        <button type="button" onclick="setModalRating(${n})" class="text-3xl transition active:scale-90 ${n <= rating ? 'text-amber-400' : 'text-stone-700'}">★</button>
-      `).join('');
+    function openAddBottleModal(targetSlotId = null) {
+      const html = `
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base font-bold text-white">הוספת יין חדש</h3>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white/10 text-white/70 flex items-center justify-center">✕</button>
+        </div>
+        ${buildBottleFormHTML(null, targetSlotId)}
+      `;
+      openModal(html);
     }
 
-    function setModalRating(n) {
-      selectedRating = n;
-      const el = document.getElementById('dk-stars');
-      if (el) el.innerHTML = renderStarButtons(n);
+    function openEditBottleModal(bottleId) {
+      const b = state.bottles.find(x => x.id === bottleId);
+      if (!b) return;
+      const html = `
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base font-bold text-white">עריכת פרטי יין</h3>
+          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-white/10 text-white/70 flex items-center justify-center">✕</button>
+        </div>
+        ${buildBottleFormHTML(b, b.slotId)}
+      `;
+      openModal(html);
     }
 
-    function confirmDrinkWine(e, wineId) {
+    function submitBottleForm(e, editId, targetSlotId) {
       e.preventDefault();
-      const wine = getWineById(wineId);
-      if (!wine) return;
+      const data = {
+        winery: document.getElementById('fWinery').value.trim(),
+        name: document.getElementById('fName').value.trim(),
+        vintage: Number(document.getElementById('fVintage').value),
+        size: document.getElementById('fSize').value,
+        value: Number(document.getElementById('fValue').value) || 0,
+        region: document.getElementById('fRegion').value.trim(),
+        status: document.getElementById('fStatus').value,
+        window: document.getElementById('fWindow').value.trim(),
+        parker: document.getElementById('fParker').value.trim(),
+        notes: document.getElementById('fNotes').value.trim()
+      };
 
-      const historyEntry = normalizeHistoryItem({
-        name: wine.name,
-        winery: wine.winery,
-        vintage: wine.vintage,
-        region: wine.region,
-        type: wine.type,
-        size: wine.size,
-        drunkDate: document.getElementById('dk-date').value || getTodayISO(),
-        drunkWith: document.getElementById('dk-with').value.trim(),
-        rating: selectedRating,
-        tastingNotes: document.getElementById('dk-notes').value.trim()
-      });
-
-      state.history.unshift(historyEntry);
-
-      // Remove from fridge & active wines
-      const slotKey = getSlotKeyForWine(wineId);
-      if (slotKey) delete state.slots[slotKey];
-      state.wines = state.wines.filter(w => w.id !== wineId);
+      if (editId) {
+        const b = state.bottles.find(x => x.id === editId);
+        if (b) Object.assign(b, data);
+        showToast('פרטי הבקבוק עודכנו');
+      } else {
+        const qtyEl = document.getElementById('fQty');
+        const qty = qtyEl ? Math.max(1, Math.min(12, Number(qtyEl.value) || 1)) : 1;
+        for (let i = 0; i < qty; i++) {
+          state.bottles.unshift({
+            id: generateId(),
+            ...data,
+            slotId: (i === 0 && targetSlotId) ? targetSlotId : null,
+            drunkAt: null,
+            rating: null,
+            tastingNote: ''
+          });
+        }
+        showToast(qty > 1 ? `נוספו ${qty} בקבוקים בהצלחה` : 'הבקבוק נוסף בהצלחה');
+      }
 
       saveState();
       closeModal();
       renderAll();
-      showToast('לחיים! היין נרשם בהיסטוריה 🍷');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
     // =========================================================================
-    // EDIT HISTORY ENTRY MODAL
+    // 9. RENDER UNASSIGNED TAB
     // =========================================================================
-    function openEditHistoryModal(historyId) {
-      const item = state.history.find(h => h.id === historyId);
-      if (!item) return;
-      selectedRating = item.rating || 0;
+    function groupBottles(list) {
+      const map = new Map();
+      list.forEach(b => {
+        const key = `${b.winery}|${b.name}|${b.vintage}|${b.size}`;
+        if (!map.has(key)) {
+          map.set(key, { sample: b, count: 1, ids: [b.id] });
+        } else {
+          const g = map.get(key);
+          g.count++;
+          g.ids.push(b.id);
+        }
+      });
+      return Array.from(map.values());
+    }
 
-      openModal(`
-        <div class="p-4 border-b border-gold-400/15 flex items-center justify-between">
-          <div>
-            <span class="text-[11px] text-gold-400 font-semibold">עריכת רשומה בהיסטוריה</span>
-            <h3 class="text-base font-bold text-white">${escapeHtml(item.name)} ${escapeHtml(item.vintage)}</h3>
-          </div>
-          <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-cellar-800 text-stone-300 text-sm">✕</button>
-        </div>
-        <form onsubmit="saveHistoryEdit(event, '${historyId}')" class="modal-scroll p-4 space-y-3.5">
-          <div>
-            <label class="block text-xs text-stone-300 font-medium mb-1">תאריך שתייה 📅</label>
-            <input id="eh-date" type="date" required value="${escapeHtml(item.drunkDate)}" class="w-full bg-cellar-950 border border-gold-400/25 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" />
-          </div>
+    function renderUnassignedTab() {
+      const container = document.getElementById('unassignedListContainer');
+      const q = (document.getElementById('unassignedSearchInput')?.value || '').trim().toLowerCase();
+      let unassigned = state.bottles.filter(b => !b.drunkAt && !b.slotId);
 
-          <div>
-            <label class="block text-xs text-stone-300 font-medium mb-1">עם מי שתיתי / אירוע 🥂</label>
-            <input id="eh-with" type="text" value="${escapeHtml(item.drunkWith)}" placeholder="למשל: ארוחת שישי עם דני ורונית" class="w-full bg-cellar-950 border border-gold-400/25 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-gold-400" />
-          </div>
+      if (q) {
+        unassigned = unassigned.filter(b =>
+          `${b.winery} ${b.name} ${b.vintage} ${b.region}`.toLowerCase().includes(q)
+        );
+      }
 
+      if (unassigned.length === 0) {
+        container.innerHTML = `
+          <div class="bg-card border border-white/10 rounded-2xl p-8 text-center">
+            <div class="text-2xl mb-2">✨</div>
+            <div class="text-sm font-bold text-white">אין בקבוקים ממתינים</div>
+            <p class="text-xs text-white/50 mt-1">כל הבקבוקים שלך משובצים במקרר או שתוכל להוסיף יין חדש.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const groups = groupBottles(unassigned);
+      container.innerHTML = groups.map(g => {
+        const b = g.sample;
+        const meta = statusMeta(b.status);
+        return `
+          <div class="bg-card border border-white/10 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1" onclick="openBottleDetailsModal('${b.id}')">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full ${meta.dot} shrink-0"></span>
+                <span class="text-xs font-bold text-white truncate">${b.winery}</span>
+                ${g.count > 1 ? `<span class="px-1.5 py-0.5 rounded-md bg-burgundy/70 text-[10px] font-bold text-goldLight shrink-0">×${g.count}</span>` : ''}
+              </div>
+              <div class="text-xs text-goldLight font-medium truncate mt-0.5">${b.name} • ${b.vintage}</div>
+              <div class="text-[11px] text-white/50 mt-1 flex flex-wrap items-center gap-x-2">
+                <span>${b.region}</span>
+                <span>• ${b.size}</span>
+                ${b.parker ? `<span>• פרקר ${b.parker}</span>` : ''}
+                <span>• ${formatNIS(b.value)}</span>
+              </div>
+            </div>
+            <button onclick="startPlacementMode('${b.id}', 'place')" class="px-3 py-2 rounded-xl bg-gold/15 border border-gold/40 text-xs font-bold text-goldLight shrink-0 active:scale-95">
+              שבץ במקרר
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 10. RENDER SUMMARY & INVENTORY TAB
+    // =========================================================================
+    function renderInventoryTab() {
+      const active = getActiveBottles();
+      const placed = active.filter(b => b.slotId);
+      const ready = active.filter(b => b.status === 'ready');
+      const totalVal = active.reduce((sum, b) => sum + (Number(b.value) || 0), 0);
+
+      document.getElementById('invTotalValue').textContent = formatNIS(totalVal);
+      document.getElementById('invTotalBottlesSub').textContent = `${active.length} בקבוקים פעילים`;
+      document.getElementById('invPlacedRatio').textContent = `${placed.length} / 49`;
+      document.getElementById('invReadySub').textContent = `${ready.length} מוכנים לשתייה`;
+
+      // Status breakdown bars
+      const statusCounts = [
+        { key: 'ready', label: 'מוכן לשתייה', color: 'bg-emerald-500', count: active.filter(b => b.status === 'ready').length },
+        { key: 'soon', label: 'מתקרב לשיא', color: 'bg-amber-500', count: active.filter(b => b.status === 'soon').length },
+        { key: 'hold', label: 'לשמור ליישון', color: 'bg-red-500', count: active.filter(b => b.status === 'hold').length }
+      ];
+      document.getElementById('statusBreakdownContainer').innerHTML = statusCounts.map(s => {
+        const pct = active.length ? Math.round((s.count / active.length) * 100) : 0;
+        return `
           <div>
-            <label class="block text-xs text-stone-300 font-medium mb-1.5">דירוג</label>
-            <div id="dk-stars" class="flex items-center justify-center gap-2 py-1">
-              ${renderStarButtons(selectedRating)}
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-white/80">${s.label}</span>
+              <span class="font-bold text-white">${s.count} (${pct}%)</span>
+            </div>
+            <div class="h-2 rounded-full bg-black/50 overflow-hidden">
+              <div class="h-full ${s.color} rounded-full" style="width:${pct}%"></div>
             </div>
           </div>
+        `;
+      }).join('');
 
+      // Region breakdown bars (group by country prefix)
+      const regMap = {};
+      active.forEach(b => {
+        const country = (b.region || 'אחר').split('-')[0].trim();
+        regMap[country] = (regMap[country] || 0) + 1;
+      });
+      const regArr = Object.entries(regMap).sort((a, b) => b[1] - a[1]);
+      document.getElementById('regionBreakdownContainer').innerHTML = regArr.map(([reg, cnt]) => {
+        const pct = active.length ? Math.round((cnt / active.length) * 100) : 0;
+        return `
           <div>
-            <label class="block text-xs text-stone-300 font-medium mb-1">הערת טעימה</label>
-            <textarea id="eh-notes" rows="3" class="w-full bg-cellar-950 border border-gold-400/25 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-gold-400">${escapeHtml(item.tastingNotes)}</textarea>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-white/80">${reg}</span>
+              <span class="font-bold text-goldLight">${cnt} (${pct}%)</span>
+            </div>
+            <div class="h-2 rounded-full bg-black/50 overflow-hidden">
+              <div class="h-full bg-gradient-to-l from-gold to-burgundy rounded-full" style="width:${pct}%"></div>
+            </div>
           </div>
+        `;
+      }).join('');
 
-          <div class="flex gap-2 pt-1">
-            <button type="submit" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-gold-500 to-gold-600 text-cellar-950 font-bold text-sm active:scale-95 transition">
-              שמור שינויים
-            </button>
-            <button type="button" onclick="deleteHistoryItem('${historyId}')" class="px-4 py-3 rounded-xl bg-rose-950/70 border border-rose-500/40 text-rose-300 text-xs font-bold active:scale-95 transition">
-              מחק
-            </button>
-          </div>
-        </form>
-      `);
+      renderInventoryList();
     }
 
-    function saveHistoryEdit(e, historyId) {
-      e.preventDefault();
-      const idx = state.history.findIndex(h => h.id === historyId);
-      if (idx === -1) return;
+    function renderInventoryList() {
+      const container = document.getElementById('inventoryListContainer');
+      const q = (document.getElementById('inventorySearchInput')?.value || '').trim().toLowerCase();
+      let active = getActiveBottles();
 
-      state.history[idx] = {
-        ...state.history[idx],
-        drunkDate: document.getElementById('eh-date').value || getTodayISO(),
-        drunkWith: document.getElementById('eh-with').value.trim(),
-        rating: selectedRating,
-        tastingNotes: document.getElementById('eh-notes').value.trim()
-      };
+      if (q) {
+        active = active.filter(b => {
+          const loc = b.slotId && SLOT_MAP[b.slotId] ? SLOT_MAP[b.slotId].label : 'ממתין';
+          return `${b.winery} ${b.name} ${b.vintage} ${b.region} ${loc}`.toLowerCase().includes(q);
+        });
+      }
 
-      saveState();
-      closeModal();
-      renderAll();
-      showToast('רשומת ההיסטוריה עודכנה');
-    }
+      if (active.length === 0) {
+        container.innerHTML = `<div class="text-center py-6 text-xs text-white/50">לא נמצאו בקבוקים תואמים.</div>`;
+        return;
+      }
 
-    function deleteHistoryItem(historyId) {
-      state.history = state.history.filter(h => h.id !== historyId);
-      saveState();
-      closeModal();
-      renderAll();
-      showToast('הרשומה נמחקה מההיסטוריה');
+      container.innerHTML = active.map(b => {
+        const meta = statusMeta(b.status);
+        const loc = b.slotId && SLOT_MAP[b.slotId] ? SLOT_MAP[b.slotId].label : 'ממתין לשיבוץ';
+        return `
+          <div onclick="openBottleDetailsModal('${b.id}')" class="bg-card border border-white/10 rounded-xl p-3 flex items-center justify-between gap-2 active:scale-[0.99] transition">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full ${meta.dot} shrink-0"></span>
+                <span class="text-xs font-bold text-white truncate">${b.winery} • ${b.name}</span>
+              </div>
+              <div class="text-[11px] text-white/55 mt-0.5">
+                ${b.vintage} • ${b.size} • <span class="${b.slotId ? 'text-goldLight' : 'text-white/40'}">${loc}</span>
+              </div>
+            </div>
+            <div class="text-xs font-bold text-goldLight shrink-0">${formatNIS(b.value)}</div>
+          </div>
+        `;
+      }).join('');
     }
 
     // =========================================================================
-    // JSON EXPORT / IMPORT & RESET
+    // 11. RENDER HISTORY & BACKUP TAB
     // =========================================================================
-    function exportJSON() {
-      const payload = {
-        exportedAt: new Date().toISOString(),
-        version: 2,
-        wines: state.wines,
-        slots: state.slots,
-        history: state.history
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    function renderHistoryTab() {
+      const drunk = state.bottles.filter(b => b.drunkAt).sort((a, b) => new Date(b.drunkAt) - new Date(a.drunkAt));
+      document.getElementById('historyCountBadge').textContent = `${drunk.length} בקבוקים`;
+      const container = document.getElementById('historyListContainer');
+
+      if (drunk.length === 0) {
+        container.innerHTML = `
+          <div class="bg-card border border-white/10 rounded-2xl p-6 text-center text-xs text-white/50">
+            עדיין לא נרשמו בקבוקים שנשתו. כשאתה פותח בקבוק, לחץ עליו במקרר ובחר "שתיתי 🍷".
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = drunk.map(b => {
+        const dt = new Date(b.drunkAt).toLocaleDateString('he-IL');
+        const stars = '★'.repeat(b.rating || 0) + '☆'.repeat(5 - (b.rating || 0));
+        return `
+          <div class="bg-card border border-white/10 rounded-2xl p-3.5 space-y-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold text-white">${b.winery} — ${b.name} (${b.vintage})</div>
+                <div class="text-[11px] text-white/50">נשתה בתאריך ${dt} • ${b.size}</div>
+              </div>
+              <div class="text-xs text-goldLight tracking-tighter shrink-0">${stars}</div>
+            </div>
+            ${b.tastingNote ? `<p class="text-xs text-white/80 bg-black/30 rounded-xl p-2.5">${escapeHtml(b.tastingNote)}</p>` : ''}
+            <div class="flex justify-end pt-1">
+              <button onclick="restoreDrunkBottle('${b.id}')" class="text-[11px] text-white/50 hover:text-goldLight underline">החזר לממתינים</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function restoreDrunkBottle(id) {
+      const b = state.bottles.find(x => x.id === id);
+      if (!b) return;
+      b.drunkAt = null;
+      b.rating = null;
+      b.tastingNote = '';
+      saveState();
+      renderAll();
+      showToast('הבקבוק הוחזר לרשימת הממתינים');
+    }
+
+    // Backup Export / Import / Reset
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), bottles: state.bottles }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `wine_fridge_backup_${getTodayISO()}.json`;
-      document.body.appendChild(a);
+      a.download = `wine_fridge_backup_${new Date().toISOString().slice(0,10)}.json`;
       a.click();
-      document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('קובץ הגיבוי JSON ירד למכשיר');
+      showToast('קובץ הגיבוי הורד בהצלחה');
     }
 
-    function importJSON(event) {
-      const file = event.target.files?.[0];
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (e) => {
         try {
-          const parsed = JSON.parse(e.target.result);
-          if (!Array.isArray(parsed.wines)) throw new Error('Invalid format');
-          state.wines = parsed.wines.map(normalizeWine);
-          state.slots = parsed.slots && typeof parsed.slots === 'object' ? parsed.slots : {};
-          state.history = Array.isArray(parsed.history) ? parsed.history.map(normalizeHistoryItem) : [];
+          const data = JSON.parse(e.target.result);
+          if (!Array.isArray(data.bottles)) throw new Error('Invalid format');
+          state.bottles = data.bottles;
           saveState();
           renderAll();
-          showToast('הגיבוי שוחזר בהצלחה!');
+          showToast(`שוחזרו ${state.bottles.length} בקבוקים מהגיבוי!`);
         } catch (err) {
-          showToast('קובץ JSON לא תקין');
+          showToast('שגיאה: קובץ הגיבוי אינו תקין');
         }
-        event.target.value = '';
       };
       reader.readAsText(file);
+      event.target.value = '';
     }
 
-    function openResetConfirm() {
+    function openResetConfirmModal() {
       openModal(`
-        <div class="p-5 space-y-4 text-center">
+        <div class="text-center space-y-3 py-2">
           <div class="text-3xl">⚠️</div>
-          <h3 class="text-base font-bold text-rose-300">איפוס מלא למצב התחלתי?</h3>
-          <p class="text-xs text-stone-300 leading-relaxed">פעולה זו תרוקן את המקרר ואת ההיסטוריה ותחזיר את 36 היינות ההתחלתיים לרשימת הממתינים.</p>
-          <div class="grid grid-cols-2 gap-2.5 pt-2">
-            <button onclick="closeModal()" class="py-2.5 rounded-xl bg-cellar-800 text-stone-300 text-xs font-bold">ביטול</button>
-            <button onclick="performReset()" class="py-2.5 rounded-xl bg-rose-700 text-white text-xs font-bold">כן, אפס הכל</button>
+          <h3 class="text-base font-bold text-white">איפוס מלא של הנתונים?</h3>
+          <p class="text-xs text-white/65 leading-relaxed">
+            פעולה זו תמחק את כל השינויים והשיבוצים ותחזיר את האפליקציה ל-36 הבקבוקים ההתחלתיים ברשימת הממתינים.
+          </p>
+          <div class="grid grid-cols-2 gap-2 pt-2">
+            <button onclick="closeModal()" class="py-2.5 rounded-xl bg-white/10 text-xs font-bold text-white">ביטול</button>
+            <button onclick="confirmResetData()" class="py-2.5 rounded-xl bg-red-600 text-xs font-bold text-white">כן, אפס הכל</button>
           </div>
         </div>
       `);
     }
 
-    function performReset() {
-      state = {
-        wines: getInitialWines(),
-        slots: {},
-        history: []
-      };
+    function confirmResetData() {
+      state.bottles = buildSeedBottles();
+      state.placementBottleId = null;
       saveState();
       closeModal();
+      updatePlacementBanner();
       renderAll();
-      showToast('האפליקציה אופסה למצב התחלתי');
-    }
-
-    function openStatsQuickInfo() {
-      const assignedIds = getAssignedWineIds();
-      const pendingCount = state.wines.filter(w => !assignedIds.has(w.id)).length;
-      openModal(`
-        <div class="p-5 space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-base font-bold text-gold-300">סיכום מרתף היין</h3>
-            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-cellar-800 text-stone-300 text-sm">✕</button>
-          </div>
-          <div class="grid grid-cols-3 gap-2 text-center">
-            <div class="bg-cellar-950/70 rounded-2xl p-3 border border-gold-400/15">
-              <div class="text-lg font-bold text-gold-300">${assignedIds.size}</div>
-              <div class="text-[11px] text-stone-400">במקרר</div>
-            </div>
-            <div class="bg-cellar-950/70 rounded-2xl p-3 border border-gold-400/15">
-              <div class="text-lg font-bold text-white">${pendingCount}</div>
-              <div class="text-[11px] text-stone-400">ממתינים</div>
-            </div>
-            <div class="bg-cellar-950/70 rounded-2xl p-3 border border-gold-400/15">
-              <div class="text-lg font-bold text-rose-300">${state.history.length}</div>
-              <div class="text-[11px] text-stone-400">בהיסטוריה</div>
-            </div>
-          </div>
-          <p class="text-[11px] text-stone-400 text-center">חישוב אוטומטי פעיל לשנת ${CURRENT_YEAR}</p>
-        </div>
-      `);
+      showToast('האפליקציה אופסה ל-36 הבקבוקים ההתחלתיים');
     }
 
     // =========================================================================
-    // INIT
+    // 12. MASTER RENDER & INIT
     // =========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
-      loadState();
-      renderAll();
-    });
+    function updateGlobalStats() {
+      const active = getActiveBottles();
+      const placed = active.filter(b => b.slotId);
+      const unassigned = active.filter(b => !b.slotId);
+      const readyInFridge = placed.filter(b => b.status === 'ready');
+
+      document.getElementById('headerOccupiedPill').textContent = `${placed.length} / 49`;
+      document.getElementById('statFridgeCount').textContent = placed.length;
+      document.getElementById('statReadyCount').textContent = readyInFridge.length;
+      document.getElementById('statUnassignedCount').textContent = unassigned.length;
+
+      const badge = document.getElementById('navUnassignedBadge');
+      badge.textContent = unassigned.length;
+      badge.classList.toggle('hidden', unassigned.length === 0);
+    }
+
+    function renderAll() {
+      updateGlobalStats();
+      updateFilterPills();
+      renderFridge();
+      renderUnassignedTab();
+      renderInventoryTab();
+      renderHistoryTab();
+    }
+
+    // Initialize App
+    loadState();
+    renderAll();
   </script>
 </body>
 </html>
